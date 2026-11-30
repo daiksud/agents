@@ -3,7 +3,7 @@ name: github-xp
 description: >-
   GitHubを活用してエクストリームプログラミングを実践するときに使う。
   機能要求と受け入れ条件の合意、Feature Issueの作成・更新、
-  Task Issueへの分割とSub-issueの登録、Pull Requestの作成・統合、
+  Task Issueへの分割とSub-issueの登録、変更ごとのDraft PR作成、オートマージの有効化とマージ後のCI確認、
   IssueステータスやGitHub Projectsを使った作業の選択、Stacked PRの活用、CI失敗時の復旧をガイドする。
 ---
 
@@ -21,7 +21,7 @@ description: >-
 
 IssueとPRは既存のものを確認し、重複して作らない。FeatureとTaskはIssueの役割を表す。リポジトリで対応するIssue typeを使える場合は利用し、使えない場合は既存の規約に従う。
 
-対象リポジトリ、メインライン、既存の運用、依頼の範囲を確認する。要求の整理だけを依頼された場合は実装へ進まない。実装・統合は依頼された範囲で行い、リポジトリの保護ルール、権限、マージ条件を守る。
+変更を依頼されたら、実装、検証、PR作成、オートマージの有効化までを一続きの作業として進める。要求整理だけ、PR作成までなど、依頼者が範囲を指定した場合はそれに従う。対象リポジトリの保護ルール、権限、マージ条件を守る。
 
 ## Feature Issueで要求を合意する
 
@@ -52,37 +52,40 @@ Issueを完了として閉じると `Done` が反映される。取りやめる�
 - 次のTaskを選ぶときは、`Parent issue` でTaskをFeatureごとにまとめ、残っている受け入れ条件を確認する。[親Issueを使うビュー](https://docs.github.com/en/issues/planning-and-tracking-with-projects/understanding-fields/about-parent-issue-and-sub-issue-progress-fields)
 - `Status` 別のボードで `In review` のTaskがたまっていたら、新しいTaskを始める前に対象PRのCIと承認を確認し、レビューや統合を進める。
 
-Projectとリポジトリの所有者が同じで、ステータスの同期が有効なら、Issueを完了として閉じるとProjectの同名の `Done` 列にも反映される。その列へ移す操作でもIssueが閉じる。移す前に、必要な変更が統合され、Taskの完了条件またはFeatureの受け入れ条件を満たしたことを確認する。[Projectとの同期](https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issue-statuses#syncing-statuses-with-projects)
+Projectとリポジトリの所有者が同じで、ステータスの同期が有効なら、Issueを完了として閉じるとProjectの同名の `Done` 列にも反映される。その列へ移す操作でもIssueが閉じる。移す前に、必要な変更のマージ後のCIが成功し、Taskの完了条件またはFeatureの受け入れ条件を満たしたことを確認する。[Projectとの同期](https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issue-statuses#syncing-statuses-with-projects)
 
 ## 人間同士のペアで実装する
 
 二人の人間がドライバーとナビゲーターを務め、AIへのプロンプト、次に試すテスト、重要な設計判断を対話して決める。AIは二人が共同で使う開発ツールとして、合意した範囲で作業し、結果と知見をペアに返す。AIをペアの代役にせず、事後のPRレビューでペアプログラミングを代替しない。TDDの一歩ごとにIssueやPRを作る必要はない。
 
-## PRを小さく統合する
+## 一つの変更をDraft PRからマージ後のCIまで進める
 
-原則として一つのTask Issueにつき一つのPRを作成する。各PRは、必要なテストが通り、既存の振る舞いを壊さずに統合できる小さな変更とする。未完成の機能を公開すると利用者に不正な振る舞いを提供してしまう場合は、統合と公開を分けるか、変更の切り方を見直す。PRの本文にはTaskへの参照、実際の変更と判断理由、検証結果を書く。
+単独で統合できる小さな変更一つにつき、PRを一つ作る。原則は一つのTask Issueにつき一つのPRとし、Taskを複数の変更に分けた場合は、それぞれで次のサイクルを回す。未完成の機能が利用者に影響する場合は、統合と公開を分けるか、変更の切り方を見直す。
 
-1. 通常のPRでは最新のメインラインから作業ブランチを作り、Taskの目的に沿った小さな変更を実装する。
-2. PRを作成し、CIで変更を検証する。必要なチェックと承認を満たしたら速やかにメインラインへマージする。Feature全体の完成を待つ長寿命のFeatureブランチは作らない。
-3. 統合後のメインラインと必要な検証結果を確認する。共有のコードや先行するPRの検証に失敗したら、次の変更より復旧を優先する。
-4. Taskの完了条件を満たしたことと、必要な変更がすべて統合されたことを確認してTask Issueをクローズする。結果をペアで確認し、Featureの残りの受け入れ条件から次のTaskを選ぶ。
+1. 変更に着手したら、作業ブランチに最初のコミットをpushし、すぐにDraft PRを開く。本文に対象のTask Issueを記す。
+2. 実装とローカルでの検証が済んだら、変更内容、判断理由、検証結果を本文に記録し、PRを `Ready for review` にしてレビューを依頼する。
+3. レビューに出したら、必須チェックや承認の完了を待たず、対象PRのオートマージを有効にする。GitHub上で有効になったことを確認したら、依頼範囲内の次の変更にすぐ着手する。GitHubはマージ条件がそろった時点で統合する。[オートマージの手順](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/automatically-merging-a-pull-request)
+4. 後続の作業と並行して、先行PRのチェックとマージ結果を確認する。Draftへの差し戻しなどでオートマージが解除されたら、再びレビュー可能になった時点で最新の変更を確認して有効にし直す。メインラインに統合されたコミットのSHAを特定し、そのSHAのCI成功を確認した時点で、先行変更のサイクルが完了する。
 
-最終PRタイトル・本文をコミットに保存する運用では、マージ直前に原文とhead SHAを取得する。通常の直接マージでは、[マージAPI](https://docs.github.com/en/rest/pulls/pulls#merge-a-pull-request)に `commit_title`、`commit_message`、`sha` と許可されたマージ方式を渡す。キュー経由では投入前にキューのマージ方式と既定メッセージを確認し、原文保存の要件と合わない場合は投入を見合わせて差分を伝える。統合後は各PRに対応するコミットSHAを特定し、件名・本文をPRの原文と照合する。
+通常のPRでは `gh pr merge --auto` に対象PRと許可された方式を指定する。最終PRタイトル・本文をコミットに保存する運用では、有効化時に原文を `--subject` と `--body-file`、対象のhead SHAを `--match-head-commit` で渡す。待機中にタイトルや本文を変更するときは、先にオートマージを解除し、更新した原文で有効にし直す。キュー経由ではキューの方式と既定メッセージが使われるため、投入前に原文保存の要件を満たすことを確認する。統合後はコミットの件名・本文をPRの原文と照合する。[GitHub CLIのマージオプション](https://cli.github.com/manual/gh_pr_merge)
 
-Taskを完了させるPRでは、受け入れに必要な確認がマージ前に済み、デフォルトブランチを対象にしていれば、本文に `Closes #123` と書ける。GitHubはIssueにリンクされたドラフトPRをもとに `In progress`、レビュー可能なPRをもとに `In review` に自動更新することがある。[PRとIssueのリンク](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue)
+有効化を試みた時点ですでにマージ可能なら、保護ルールに従ってそのまま統合する。通常のPRを[マージAPI](https://docs.github.com/en/rest/pulls/pulls#merge-a-pull-request)で直接統合する場合も、対象の `sha` と必要な原文を `commit_title`、`commit_message` に指定する。設定や権限によりオートマージを使えない場合は、PRのURLと理由を伝える。
 
-途中のPRや統合後に検証が必要なPRでは、本文とコミットメッセージに `Refs #123` と書き、自動クローズにつながるリンクを避ける。この参照だけではIssueのステータスも自動更新されない。Task全体がレビュー段階に入ったら必要に応じて `In review` にし、完了条件を確認してから閉じる。
+Task Issueは、最後のPRのマージ後CIが成功し、Taskの完了条件を満たしたことを確認してから閉じる。マージ時に自動で閉じるリンクを避け、PR本文とコミットメッセージでは `Refs #123` で参照する。この参照だけではIssueのステータスは自動更新されないので、必要に応じて実際の進捗に合わせる。[PRとIssueのリンク](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue)
 
-## 必要に応じてStacked PRを使う
+## Stacked PRで後続の変更を並行して進める
 
-一つのTaskをさらに小さく統合できる場合は、複数のPRに分けてよい。先行するPRのCIや承認を待つ間に、その変更に依存する次の変更を進める場合は[Stacked PR](https://docs.github.com/en/pull-requests/get-started/about-stacked-prs)を活用できる。依存関係のない変更や通常のPRで十分な場合はスタックを作らない。
+先行PRのレビューやCIを待つ間も、後続PRの実装とレビューを進められる。未統合の先行変更に依存する場合はStacked PRを使う。独立した変更は最新のメインラインから分岐する。[Stacked PRの概要](https://docs.github.com/en/pull-requests/get-started/about-stacked-prs)
 
 - 最下段のPRはメインラインを、後続のPRは直下のPRの作業ブランチをベースにする。各PRで対象のTask Issueを参照し、そのPRで追加する変更を示す。
 - GitHubのネイティブのStacked PRを利用できる場合は、[公式の手順](https://docs.github.com/en/pull-requests/get-started/stacked-prs-quickstart)に従って依存関係を登録する。利用できない場合は通常のPRを順に統合する。
-- 選択したPRと、その下にある未統合のPRが一緒にマージされる。1件ずつ統合するときは最下段の未統合PRを選ぶ。APIでは[非同期マージAPI](https://docs.github.com/en/rest/pulls/pulls#merge-a-pull-request-asynchronously)を使う。直接マージでは `merge_action=direct_merge` と通常の直接マージと同じ引数を渡し、UUIDが返ったら結果を取得する。[Stacked PRのマージ仕様](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/merging-stacked-pull-requests)
-- キューを使う場合は、投入対象のPRと順序を確認し、`merge_action=merge_queue` と `sha` を渡す。方式・タイトル・本文の指定は直接マージに限られる。`enqueued` はキューへの登録完了を示すので、対象PRが実際にマージされたことを確認してからTaskの完了条件を評価する。
+- オートマージの対象は最下段の未統合PRの1件とする。上段をまとめてマージすると、その下の未統合PRも対象になる。先行PRのマージ後のCIが成功したら、次の最下段のPRでオートマージを有効にする。[Stacked PRのマージ仕様](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/merging-stacked-pull-requests)
+- スタックを[非同期マージAPI](https://docs.github.com/en/rest/pulls/pulls#merge-a-pull-request-asynchronously)で統合する場合、直接マージでは `merge_action=direct_merge` と通常の直接マージと同じ引数を渡す。UUIDが返ったら結果を取得する。キュー経由では最下段の1件に `merge_action=merge_queue` と `sha` を渡す。`enqueued` はキューへの登録完了を示す。対象PRのマージ後のCIが成功したら次のPRをキューに入れる。
 - 先行PRの変更や統合後は、後続PRのベース、差分、CI、承認の状態を確認し、必要に応じて更新する。保護ルールを回避しない。
-- 先行PRの失敗を放置して後続の変更を積み上げない。未統合の変更を増やす負担が待ち時間を減らす効果を上回るなら、通常のPRに戻す。
+
+## CIが失敗したら復旧する
+
+PRのCIまたはマージ後のCIが失敗したら、進行中の開発と後続PRのマージを中断する。後続PRが自動で統合される状態なら、オートマージを解除するかキューから外す。PR上の失敗はそのPRで直す。マージ後の失敗はメインラインの復旧を優先し、原因を修正するか、リポジトリの手順に従って変更を戻す。復旧したコミットのCI成功を確認し、影響を受けた後続PRのベース、差分、チェック、承認を確認してから作業を再開する。中断時に解除したオートマージは、再び統合できる順に有効にする。
 
 ## Featureの受け入れ条件を検証する
 
@@ -94,4 +97,8 @@ Taskを完了させるPRでは、受け入れに必要な確認がマージ前�
 
 窓口担当者が予約を確認できる機能をFeature Issueにし、予約一覧を表示できることと、予約番号で絞り込めることを受け入れ条件として合意する。
 
-まず予約一覧を表示するTaskを作ってFeatureのSub-issueに登録し、人間のペアでテストと実装を進め、PRを統合する。その結果を確認してから、予約番号で絞り込むTaskへ進む。必要なら後者のTaskを小さなPRに分けて統合する。最後に窓口担当者が行う操作から両方の受け入れ条件を検証し、Featureを完了する。
+ペアは予約一覧のTaskをFeatureのSub-issueに登録し、最初のコミットで一覧表示のDraft PRを開く。実装とローカル検証を終えたらレビューを依頼し、オートマージを有効にする。一覧表示のPRのCIが実行中でも、予約番号で絞り込むTaskに着手する。一覧表示のブランチから分岐し、最初のコミットで絞り込みのDraft PRを開く。
+
+一覧表示のPRに必要なチェックと承認がそろうと、GitHubがそのPRをマージする。マージ後のCIを待つ間は絞り込みのレビューを進める。ここで一覧表示のCIが失敗したら絞り込みの作業を中断する。メインラインを修正してCI成功を確認し、絞り込みの差分とチェック、承認を確認して再開する。
+
+一覧表示のサイクルが完了したら、絞り込みのPRでオートマージを有効にする。マージ後はそのコミットのCI成功を確認する。各Taskは完了条件を満たした時点で閉じ、最後に窓口担当者の操作で両方の受け入れ条件を確かめてFeatureを完了する。
