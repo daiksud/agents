@@ -75,11 +75,11 @@ Task Issueは、最後のPRのマージ後CIが成功し、Taskの完了条件�
 
 ## Stacked PRで後続の変更を並行して進める
 
-先行PRのレビューやCIを待つ間も、後続PRの実装とレビューを進められる。未統合の先行変更に依存する場合はStacked PRを使う。独立した変更は最新のメインラインから分岐する。[Stacked PRの概要](https://docs.github.com/en/pull-requests/get-started/about-stacked-prs)
+先行PRのマージ前に、その変更に依存する新しい依頼を受けたら、先行PRの作業ブランチから分岐してすぐに着手する。最初のコミットをpushしたら、先行PRのブランチをベースに別のDraft PRを開く。先行PRのレビューやCIを待つ間も、新しい依頼の差分だけを実装・レビューできる。依存する変更がすでに統合されている場合や、独立した依頼では、最新のメインラインから分岐する。[Stacked PRの概要](https://docs.github.com/en/pull-requests/get-started/about-stacked-prs)
 
-- 最下段のPRはメインラインを、後続のPRは直下のPRの作業ブランチをベースにする。各PRで対象のTask Issueを参照し、そのPRで追加する変更を示す。
-- GitHubのネイティブのStacked PRを利用できる場合は、[公式の手順](https://docs.github.com/en/pull-requests/get-started/stacked-prs-quickstart)に従って依存関係を登録する。利用できない場合は通常のPRを順に統合する。
-- オートマージの対象は最下段の未統合PRの1件とする。上段をまとめてマージすると、その下の未統合PRも対象になる。先行PRのマージ後のCIが成功したら、次の最下段のPRでオートマージを有効にする。[Stacked PRのマージ仕様](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/merging-stacked-pull-requests)
+- 最下段のPRはメインラインをベースにする。後続PRの本文には、依存する先行PRと対象のTask Issueを記す。
+- GitHubのネイティブのStacked PRを利用できる場合は依存関係を登録する。先行PRのオートマージが登録を妨げる場合は、方式とコミットメッセージを控えて一時解除し、登録後に最下段のPRで復元する。登録できない場合もブランチの親子関係を保ち、解除した設定を元に戻す。[Stacked PRの作成手順](https://docs.github.com/en/pull-requests/get-started/stacked-prs-quickstart)
+- オートマージの対象は最下段の未統合PRの1件とする。GraphQLでネイティブのスタックにオートマージを設定するには、そのPRを指定して `includeStack: true` を渡す。指定したPRより下の未統合PRも対象になるため、先行PRのマージ後のCIが成功したら、次の最下段のPRで有効にする。[オートマージの入力](https://docs.github.com/en/graphql/reference/pulls#enablepullrequestautomergeinput)・[Stacked PRのマージ仕様](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/merging-stacked-pull-requests)
 - スタックを[非同期マージAPI](https://docs.github.com/en/rest/pulls/pulls#merge-a-pull-request-asynchronously)で統合する場合、直接マージでは `merge_action=direct_merge` と通常の直接マージと同じ引数を渡す。UUIDが返ったら結果を取得する。キュー経由では最下段の1件に `merge_action=merge_queue` と `sha` を渡す。`enqueued` はキューへの登録完了を示す。対象PRのマージ後のCIが成功したら次のPRをキューに入れる。
 - 先行PRの変更や統合後は、後続PRのベース、差分、CI、承認の状態を確認し、必要に応じて更新する。保護ルールを回避しない。
 
