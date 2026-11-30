@@ -50,7 +50,7 @@ Issueを完了として閉じると `Done` が反映される。取りやめる�
 複数のFeatureやリポジトリを見渡して作業を選ぶときは、目的に合う既存のProjectに対象のIssueを追加する。要求や完了条件はIssueに記録し、ProjectのビューでそのIssueを並べる。共有したい一覧を既存のProjectで作れなければ、新設を提案する。単一リポジトリの進捗を見るには、Issuesのボードも使える。
 
 - 次のTaskを選ぶときは、`Parent issue` でTaskをFeatureごとにまとめ、残っている受け入れ条件を確認する。[親Issueを使うビュー](https://docs.github.com/en/issues/planning-and-tracking-with-projects/understanding-fields/about-parent-issue-and-sub-issue-progress-fields)
-- `Status` 別のボードで `In review` のTaskがたまっていたら、新しいTaskを始める前に対象PRのCIと承認を確認し、レビューや統合を進める。
+- `Status` 別のボードで `In review` のTaskがたまっていたら、[先行PRに戻る条件](#先行prに戻る条件)に該当するPRを探す。
 
 Projectとリポジトリの所有者が同じで、ステータスの同期が有効なら、Issueを完了として閉じるとProjectの同名の `Done` 列にも反映される。その列へ移す操作でもIssueが閉じる。移す前に、必要な変更のマージ後のCIが成功し、Taskの完了条件またはFeatureの受け入れ条件を満たしたことを確認する。[Projectとの同期](https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issue-statuses#syncing-statuses-with-projects)
 
@@ -82,6 +82,16 @@ Task Issueは、最後のPRのマージ後CIが成功し、Taskの完了条件�
 - オートマージの対象は最下段の未統合PRの1件とする。GraphQLでネイティブのスタックにオートマージを設定するには、そのPRを指定して `includeStack: true` を渡す。指定したPRより下の未統合PRも対象になるため、先行PRのマージ後のCIが成功したら、次の最下段のPRで有効にする。[オートマージの入力](https://docs.github.com/en/graphql/reference/pulls#enablepullrequestautomergeinput)・[Stacked PRのマージ仕様](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/merging-stacked-pull-requests)
 - スタックを[非同期マージAPI](https://docs.github.com/en/rest/pulls/pulls#merge-a-pull-request-asynchronously)で統合する場合、直接マージでは `merge_action=direct_merge` と通常の直接マージと同じ引数を渡す。UUIDが返ったら結果を取得する。キュー経由では最下段の1件に `merge_action=merge_queue` と `sha` を渡す。`enqueued` はキューへの登録完了を示す。対象PRのマージ後のCIが成功したら次のPRをキューに入れる。
 - 先行PRの変更や統合後は、後続PRのベース、差分、CI、承認の状態を確認し、必要に応じて更新する。保護ルールを回避しない。
+
+## 先行PRに戻る条件
+
+後続の作業中は、未マージの先行PRが次のいずれかに該当したときに、そのPRに戻る。
+
+- **未対応のレビュー指摘がある。** 承認済みでも指摘を確認し、修正や回答を行う。
+- **AIレビューが実行中でなく、かつPRが未承認である。** CopilotやCodexなどによる現在の変更のレビュー状況と、GitHub上の有効な承認を確認する。レビューが未依頼なら依頼し、すでに依頼済みなら進捗や承認待ちの理由を確認する。
+- **現在の変更のCIが失敗している。** 承認やAIレビューの状態にかかわらず、失敗したチェックを調べて復旧する。
+
+どの条件にも該当しなければ、後続の作業を続ける。
 
 ## CIが失敗したら復旧する
 
