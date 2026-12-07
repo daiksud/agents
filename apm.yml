@@ -3,6 +3,3 @@ version: 0.1.0
 description: Shared task skills.
 type: skill
 includes: auto
-targets:
-  - copilot
-  - codex
