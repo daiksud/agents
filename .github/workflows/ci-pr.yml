@@ -32,12 +32,19 @@ jobs:
     timeout-minutes: 10
     permissions: {contents: read}
     steps:
-      - name: Reject HTML comments in PR body
+      - name: Check HTML comments in PR body
         env:
           PR_BODY: ${{ github.event.pull_request.body }}
         run: |
-          if [[ "$PR_BODY" == *'<!--'* ]]; then
-            printf '%s\n' '::error::Remove all HTML comments from the PR body before creating or updating the PR.'
+          begin='<!-- devin-review-badge-begin -->'
+          end='<!-- devin-review-badge-end -->'
+          body=$PR_BODY
+          if [[ "$body" == *"$begin"*"$end"* ]]; then
+            body=${body/"$begin"/ }
+            body=${body/"$end"/ }
+          fi
+          if [[ "$body" == *'<!--'* ]]; then
+            printf '%s\n' '::error::Remove all HTML comments except the paired Devin Review badge markers from the PR body.'
             exit 1
           fi
       - name: Checkout
@@ -50,7 +57,7 @@ jobs:
           version: "2026.9.15"
           install: true
           cache: false
-      - name: Test Codex approval policy
+      - name: Test PR body and Codex approval policies
         run: bash tests/test_workflow_behavior.sh
       - name: Lint Markdown
         run: mise exec -- rumdl check .

@@ -3,7 +3,8 @@ Start without a heading: state what was decided or changed and the resulting beh
 Keep the opening and Validation; remove other sections when unnecessary or already covered.
 Keep the reasons needed to understand the judgment somewhere in the body.
 Write in English and preserve the final title/body verbatim in the commit created at merge.
-Remove ALL HTML comments after writing and before creating/updating the PR.
+Before creating or updating the PR, remove all HTML comments, including these instructions.
+Only the paired markers Devin Review adds around its badge may remain.
 -->
 
 ## Background
