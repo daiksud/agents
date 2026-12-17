@@ -25,7 +25,7 @@ The installable Skills use Japanese. Follow the target repository's language con
 
 ## Prerequisites
 
-The distribution targets are Codex and GitHub Copilot, as specified in [apm.yml](apm.yml). Use APM CLI to install the Skills globally. Keep each skill's bundled references and assets with its `SKILL.md`.
+Choose the APM targets for your environment. The [installation examples](#installation) use Codex and GitHub Copilot. Keep each skill's bundled references and assets with its `SKILL.md`.
 
 ## Choose a skill
 
@@ -34,16 +34,22 @@ The skills below are installable through APM. Each is independently usable witho
 | Task | Skill |
 | --- | --- |
 | Write, organize, and maintain user and contributor documentation | [documentation](skills/documentation/SKILL.md) |
-| Practice Extreme Programming with a human pair using AI | [extreme-programming](skills/extreme-programming/SKILL.md) |
+| Use Extreme Programming practices individually or with a team | [extreme-programming](skills/extreme-programming/SKILL.md) |
 | Manage feature requirements, tasks, and incremental integration on GitHub using XP | [github-xp](skills/github-xp/SKILL.md) |
 | Design tests around observable behavior, reproduce regressions, and diagnose flaky tests | [testing](skills/testing/SKILL.md) |
 | Preserve judgment reasons and PR/commit records | [decision-recording](skills/decision-recording/SKILL.md) |
 | Configure continuous-delivery pipelines and artifact handling | [continuous-delivery](skills/continuous-delivery/SKILL.md) |
 | Configure commit conventions and automatic version calculation | [versioning](skills/versioning/SKILL.md) |
-| Set up commitlint and its required check | [decision-recording](skills/decision-recording/SKILL.md) or [versioning](skills/versioning/SKILL.md) |
+| Set up commitlint and optionally require its check | [decision-recording](skills/decision-recording/SKILL.md) or [versioning](skills/versioning/SKILL.md) |
 | Configure GitHub repository settings and supporting `.github` files | [github-repo](skills/github-repo/SKILL.md) |
 
-Documentation follows the target repository's explicit rules for location and format, then the conventions of existing documents with the same purpose. For a new layout, it groups user-facing documents by purpose and puts contributor guides under `docs/development/`. Each category starts in a single file, except for feature specifications, which use one Markdown with Gherkin file per feature by default. Directory READMEs point contributors to the relevant code, tests, and guides. [Directory README guidance](skills/documentation/references/placement.md#ディレクトリ案内の配置) and [writing guidance](skills/documentation/references/writing.md)
+Choose the practices that fit the request and the target repository. For example, a bug fix can use an existing regression test. Tracking it in an Issue, opening a PR, and enabling auto-merge each depend on the agreed scope and repository workflow.
+
+For documentation, follow the target repository's conventions and existing documents. The [placement guide](skills/documentation/references/placement.md) and [writing guide](skills/documentation/references/writing.md) include examples of directory READMEs, contributor guides, and feature specifications in Markdown with Gherkin.
+
+The [continuous-delivery examples](skills/continuous-delivery/references/workflow-design.md) cover PR and merge-queue checks, reusing verified artifacts, and separating deployment from release. The [versioning examples](skills/versioning/references/semantic-versioning.md) show how to calculate a version from commit history when the project uses automated numbering.
+
+[^skill-independence]: [Independent skill guidance and versioning responsibilities](https://github.com/daiksud/agents/issues/285).
 
 ## Temporarily archived skills
 
@@ -62,21 +68,9 @@ The following bundles are preserved under `archived-skills/` for later refinemen
 
 Use [documentation](skills/documentation/SKILL.md) for current documentation work. The archived `document-authoring` bundle remains available as reference material and is excluded from package installation.
 
-Continuous-delivery uses `pr.yml`, `push.yml`, and `release.yml` as the basic pipeline. Optional `merge-queue.yml` runs `screening` and `inspection` on `merge_group: checks_requested`; `push.yml` can skip both when it can reuse a matching artifact from a successful queue run.
-
-For each push to main, `deployment` targets the new tip (`push.after`). For a service, it deploys the artifact. For a CLI, it preserves the inspected artifact for that SHA in GitHub Actions Artifacts. The `release` phase changes user-visible service behavior or, for a CLI, publishes an inspected artifact under a formal version through a manually triggered `release.yml`.
-
-Release versions are calculated automatically from commit history according to the adopted strategy. Continuous-delivery integrates the calculation result with build order, artifact reuse, and release.
-
-The [decision-recording skill](skills/decision-recording/SKILL.md) covers the readers and purposes of documents, commit messages, comments, code, and tests. It includes a guide to preserving PR records through GitHub merge settings and two recording templates.
-
-Versioning covers Conventional Commits and automatic version calculation using Semantic Versioning. Its convention records a backward-compatible public API deprecation as `feat` for a minor release. It also supports setting up commit conventions and validation on their own. [Conventional Commits guide](skills/versioning/references/conventional-commits.md)
-
-[^skill-independence]: [Independent skill guidance and versioning responsibilities](https://github.com/daiksud/agents/issues/285).
-
 ## Installation
 
-Use [yomiyasu](https://github.com/nanaism/yomiyasu/tree/main/skills/yomiyasu) for refining Japanese prose. It is not included as an APM dependency of this package.
+[yomiyasu](https://github.com/nanaism/yomiyasu/tree/main/skills/yomiyasu) is an optional, separately installed skill for refining Japanese prose.
 
 ```bash
 apm install --global --target codex,copilot daiksud/agents
@@ -93,11 +87,9 @@ apm install --global --target codex,copilot daiksud/agents/skills/github-repo
 
 ## Skills and GitHub protection settings
 
-The checking procedures defined by Skills are separate from protection conditions mechanically enforced by GitHub. Each repository manages its own Rulesets and required status checks; installing this package alone does not apply the same protection settings.
+Each repository manages its own rulesets and required checks. Installing a skill leaves those settings unchanged.
 
-[github-repo](skills/github-repo/SKILL.md) diagnoses and applies the requested repository settings and maintains supporting `.github` files using its own references and assets. Its bundle covers Dependabot, Labeler, CODEOWNERS, issue and PR templates, `SECURITY.md`, optional `CONTRIBUTING.md` and `SUPPORT.md`, and GitHub Actions dependency lockfiles. A diagnosis ends with a report. An approved settings change uses the request or an existing plan and ends with a readback. Create a planning Issue when the requester asks for one or the target repository requires it. Repository file changes follow the target repository's delivery rules.
-
-Choose github-repo for repository settings and supporting configuration. [Continuous-delivery](skills/continuous-delivery/SKILL.md) covers pipeline design, build and test stages, artifact reuse, deployment, and releases. [Decision-recording](skills/decision-recording/SKILL.md) covers the content and purpose of change records, and [versioning](skills/versioning/SKILL.md) covers commit conventions and version calculation. These responsibilities guide skill selection; github-repo's execution uses its own bundle.
+[github-repo](skills/github-repo/SKILL.md) supports read-only diagnosis, changes to repository files, and settings updates. Its guides cover branch protection, security features, Actions permissions and lockfiles, Dependabot, Labeler, CODEOWNERS, templates, and contributor information. Apply the requested settings and check the effective values. File changes follow the target repository's delivery rules.
 
 This repository requires `pass` for pull requests. [PR validation](.github/workflows/ci-pr.yml) follows `draft → commit-stage → ready → acceptance-stage → pass`: every run first attempts to convert the PR to Draft, rejects HTML comment openers in the PR body, runs approval-policy tests and Markdown lint, marks it Ready, and then checks local file links including frontmatter paths. Creation, new commits, reopening, and PR edits trigger validation. Each stage requires its predecessor to succeed; the final `pass` check rejects failed, cancelled, or skipped validation. There is no special handling for fork or Dependabot PRs: a denied state change fails the run instead of allowing validation to continue. [Main-push validation](.github/workflows/ci.yml) runs the same approval-policy tests and Markdown lint.
 
@@ -115,8 +107,8 @@ The approval workflow has no `workflow_call` entry point. CI owns its Draft/Read
 
 ## Decision records and current guidance
 
-[decision-recording](skills/decision-recording/SKILL.md) explains what each reader needs: current working information in documents, self-contained historical judgments in PRs/commits, Why-not constraints beside code, behavior and structure in code, and observable contracts in tests. It prescribes no document directory or policy name. [Local policy](docs/engineering-policies/change-records.md) retains actual validation reporting; `Not run` applies to discretionary checks, with required CI and repository validation exclusions preserved.
+[decision-recording](skills/decision-recording/SKILL.md) covers current guidance in documents, decisions in PRs and commits, implementation constraints in comments, behavior in code, and observable contracts in tests. The [PR template](skills/decision-recording/assets/pull_request_template.md), [local instruction example](skills/decision-recording/assets/agents-decision-records.md), and [GitHub settings guide](skills/decision-recording/references/github-settings.md) can be used independently.
 
-Use the [PR template](skills/decision-recording/assets/pull_request_template.md) and [local instruction example](skills/decision-recording/assets/agents-decision-records.md) to adopt the recording practice. Start with the decision and overview without a heading, then use flat Background, Considerations, Impact, Validation, and References sections. Keep the opening and validation status and remove unnecessary sections and every HTML authoring comment. The settings guide covers message defaults for the enabled merge method and verification of the final commit. Changing the allowed methods or linear-history rule requires a request that covers those changes. [GitHub settings guide](skills/decision-recording/references/github-settings.md)
+In this repository, follow the [local policy](docs/engineering-policies/change-records.md) and [PR template](.github/pull_request_template.md). Keep the opening decision and validation status, remove all HTML comments, and preserve the final PR title and body in the commit created at merge. `Not run` applies to discretionary checks. Required CI and the exclusions in [AGENTS.md](AGENTS.md) still apply.
 
-The decision-recording and versioning skills each bundle a PR workflow that pins Bun and commitlint, honors existing commitlint configuration, and checks PR bodies for HTML comment openers. Repositories without a merge queue can require its `commitlint` job directly. With a merge queue, require a shared check that confirms commitlint and screening on the PR and screening and inspection on the merge group. [Decision-recording guide](skills/decision-recording/references/commitlint.md) and [versioning guide](skills/versioning/references/commitlint.md)
+The [decision-recording](skills/decision-recording/references/commitlint.md) and [versioning](skills/versioning/references/commitlint.md) guides each include a sample PR workflow with pinned Bun and commitlint versions. Select the steps that match the project's commit conventions and merge method. If the check is required with a merge queue, report the required check for both PRs and merge groups.
