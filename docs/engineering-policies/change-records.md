@@ -16,7 +16,9 @@ PR descriptions start with the decision and overview without a heading. Follow w
 
 Every PR reports actual validation status. Execution remains discretionary unless required by the task or repository; `Not run` is valid for discretionary checks. Preserve required CI, agreed acceptance conditions, and the APM and independent-validation exclusions in [AGENTS.md](../../AGENTS.md).
 
-Remove all HTML comments after writing and before creating/updating the PR. PR validation rejects any HTML comment opener in the body, including unclosed comments and literal examples in code blocks. This repository uses English commit messages and PR titles/bodies. Preserve the final title/body verbatim in the commit created at merge, and verify the saved message. The repository's effective protections determine which permitted method is available; guidance for consumers does not apply live settings.
+Before creating or updating a PR, remove all HTML comments except the pair Devin Review adds around its badge. PR validation allows one `<!-- devin-review-badge-begin -->` followed by one `<!-- devin-review-badge-end -->`. It rejects every other comment opener, including those inside the badge, in code blocks, or in unclosed comments.
+
+This repository uses English commit messages and PR titles/bodies. Preserve the final title/body verbatim in the commit created at merge, and verify the saved message. The repository's effective protections determine which permitted method is available; guidance for consumers does not apply live settings.
 
 ## Consumer adoption
 

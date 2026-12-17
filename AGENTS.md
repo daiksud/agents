@@ -19,4 +19,4 @@ Ordinary PR review and required CI still apply. Static checks of Markdown, links
 
 Follow [decision-recording](skills/decision-recording/SKILL.md), the [local policy](docs/engineering-policies/change-records.md), and the [PR template](.github/pull_request_template.md). Keep repository documents current and record historical decisions in PRs and commits.
 
-Write PR titles, bodies, and commit messages in English. Keep the opening decision and actual Validation status (`Not run` is valid for discretionary checks). Remove all HTML comments before creating or updating a PR. Honor the repository’s effective merge protections, preserve the final PR title and body verbatim in the merge or squash commit, and verify the saved message.
+Write PR titles, bodies, and commit messages in English. Keep the opening decision and actual Validation status (`Not run` is valid for discretionary checks). Before creating or updating a PR, remove all HTML comments except the paired markers Devin Review adds around its badge. Honor the repository’s effective merge protections, preserve the final PR title and body verbatim in the merge or squash commit, and verify the saved message.

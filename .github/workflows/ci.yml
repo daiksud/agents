@@ -34,7 +34,7 @@ jobs:
       - name: Check rumdl version
         run: mise exec -- rumdl --version
 
-      - name: Test Codex approval policy
+      - name: Test PR body and Codex approval policies
         run: bash tests/test_workflow_behavior.sh
 
       - name: Lint Markdown
