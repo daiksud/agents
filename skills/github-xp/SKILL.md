@@ -23,7 +23,7 @@ description: GitHubでエクストリームプログラミング（XP）を実�
 - 次に試せる小さな成果と完了条件をTask Issueに書き、Featureの[Sub-issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/adding-sub-issues)として登録する。実装や検証で得た知見を要求と次のTaskに反映する。
 - 独立した修正やリファクタリングには親Featureがなくてもよい。既存のIssueやPRを活かし、依頼範囲に合わせて追跡する。
 - [Issueステータス](https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issue-statuses)は自動更新を活かし、実際の進捗とずれたら更新する。一つのTaskが `In review` でも、実装が続くFeatureは `In progress` のままでよい。
-- 複数の機能を見渡して作業を選ぶときは、既存のProjectsの[`Parent issue`](https://docs.github.com/en/issues/planning-and-tracking-with-projects/understanding-fields/about-parent-issue-and-sub-issue-progress-fields)でグループ化できる。[ステータスの同期](https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issue-statuses#syncing-statuses-with-projects)が有効なら、`Done` への移動でもIssueが閉じるため、先に[完了を判断する](#taskとfeatureの完了を判断する)。
+- 複数の機能を見渡して作業を選ぶときは、既存のProjectsの[`Parent issue`](https://docs.github.com/en/issues/planning-and-tracking-with-projects/understanding-fields/about-parent-issue-and-sub-issue-progress-fields)でグループ化できる。[`Done` への移動にはIssueと同じ完了条件を適用する](#taskとfeatureの完了を判断する)。[ステータスの同期](https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issue-statuses#syncing-statuses-with-projects)が有効なら、この操作でIssueも閉じる。
 
 ペアプログラミングでは二人の人間がドライバーとナビゲーターを務め、プロンプトや重要な設計判断を相談し、AIを共同の開発ツールとして使う。XPとしてペアを推奨しつつ、個人で作業する場合はペアの参加を待たずに進めてよい。
 
@@ -38,6 +38,10 @@ description: GitHubでエクストリームプログラミング（XP）を実�
 
 ## TaskとFeatureの完了を判断する
 
-Task・Featureのどちらも、Issueを閉じる前やProjectsで `Done` に移す前に、必要な変更がメインラインに揃っていることを確認する。各PRでマージ後CIの成功を確かめる。別のコミットで障害を直した場合は、その復旧コミットでCIの成功を確かめる。マージ前のPRチェックの成功やSub-issueの進捗100%だけでは完了としない。
+ステータス同期の有無にかかわらず、次の条件をすべて満たしてから、依頼の範囲でIssueを閉じるかProjectsで `Done` に移す。
 
-そのうえで、Taskは個別の完了条件を、Featureは全体の受け入れ条件を満たしたら、依頼の範囲でIssueを閉じる。Featureの検証では、利用者や依頼者が確認できる形で条件ごとの結果と未確認の範囲を伝える。リリースが条件に含まれる場合はその結果も確認する。不足があれば次のTaskを決める。
+- 必要な変更がすべてメインラインに統合され、切り戻しなどで失われていない。
+- 各PRのマージ後CIが成功している。別のコミットで障害を直した場合は、その復旧コミットのCI成功を確認する。マージ前のPRチェックで代用しない。
+- Taskは個別の完了条件を、Featureは全体の受け入れ条件を満たしている。リリースが条件ならその結果も確認する。Sub-issueの進捗100%だけではFeatureの完了を判断しない。
+
+利用者や依頼者が確認できる形で条件ごとの結果と未確認の範囲を伝える。不足があれば次のTaskを決める。
