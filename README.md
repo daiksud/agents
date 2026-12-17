@@ -33,17 +33,17 @@ The skills below are installable through APM. Each is independently usable witho
 
 | Task | Skill |
 | --- | --- |
-| Write, organize, and maintain user and contributor documentation | [documentation](skills/documentation/SKILL.md) |
+| Maintain user and contributor documentation and trace requirements to code and tests | [documentation](skills/documentation/SKILL.md) |
 | Use Extreme Programming practices individually or with a team | [extreme-programming](skills/extreme-programming/SKILL.md) |
 | Manage feature requirements, tasks, and incremental integration on GitHub using XP | [github-xp](skills/github-xp/SKILL.md) |
 | Design tests for observable behavior, assess fault detection, reproduce regressions, and diagnose flaky tests | [testing](skills/testing/SKILL.md) |
 | Review a change for regressions, security risks, and obstacles to maintenance without modifying it | [code-review](skills/code-review/SKILL.md) |
 | Assess or restrict a coding agent’s access to data, tools, and external services | [agent-security](skills/agent-security/SKILL.md) |
-| Write or review PRs and commit messages that explain decisions | [decision-recording](skills/decision-recording/SKILL.md) |
-| Configure continuous-delivery pipelines and artifact handling | [continuous-delivery](skills/continuous-delivery/SKILL.md) |
+| Write and review PRs and commits that explain decisions and the evidence behind them | [decision-recording](skills/decision-recording/SKILL.md) |
+| Design delivery pipelines, artifact security checks, and post-deployment verification | [continuous-delivery](skills/continuous-delivery/SKILL.md) |
 | Configure Conventional Commits, Semantic Versioning, and automatic version calculation | [versioning](skills/versioning/SKILL.md) |
 | Set up commitlint and optionally require its check | [decision-recording](skills/decision-recording/SKILL.md) or [versioning](skills/versioning/SKILL.md) |
-| Configure GitHub repository settings and supporting `.github` files | [github-repo](skills/github-repo/SKILL.md) |
+| Assess or configure GitHub repository settings, agent permissions, approvals, and supporting `.github` files | [github-repo](skills/github-repo/SKILL.md) |
 
 XP starts behavior changes with a failing test, prioritizes recovery when shared builds or tests fail, and recommends human pair programming (two people agreeing on prompts and reviewing results together, with AI as a shared tool) while allowing solo developers to proceed independently.
 
@@ -96,7 +96,7 @@ Each repository manages its own rulesets and required checks. Installing a skill
 
 This repository requires `pass` for pull requests. [PR validation](.github/workflows/ci-pr.yml) follows `draft → commit-stage → ready → acceptance-stage → pass`: every run first attempts to convert the PR to Draft, checks PR body comments, runs workflow tests and Markdown lint, marks it Ready, and then checks local file links including frontmatter paths. Creation, new commits, reopening, and PR edits trigger validation. Each stage requires its predecessor to succeed; the final `pass` check rejects failed, cancelled, or skipped validation. There is no special handling for fork or Dependabot PRs: a denied state change fails the run instead of allowing validation to continue. [Main-push validation](.github/workflows/ci.yml) runs the same workflow tests and Markdown lint.
 
-CI does not wait for reviews or merge PRs. This repository does not wait for CodeQL scans or results before merging PRs. Check the [Ruleset](https://github.com/daiksud/agents/rules/22615823) for the latest enforced conditions and [AGENTS.md](AGENTS.md) for repository-specific validation and change-record requirements.
+The PR workflow reports `pass` independently of reviews and CodeQL. The [Ruleset](https://github.com/daiksud/agents/rules/22615823) defines the approval, status check, and code scanning requirements for merging. See [AGENTS.md](AGENTS.md) for repository-specific validation and change-record requirements.
 
 ## Codex approval automation
 
