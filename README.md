@@ -37,17 +37,19 @@ The skills below are installable through APM. Each is independently usable witho
 | Use Extreme Programming practices individually or with a team | [extreme-programming](skills/extreme-programming/SKILL.md) |
 | Manage feature requirements, tasks, and incremental integration on GitHub using XP | [github-xp](skills/github-xp/SKILL.md) |
 | Design tests around observable behavior, reproduce regressions, and diagnose flaky tests | [testing](skills/testing/SKILL.md) |
-| Preserve judgment reasons and PR/commit records | [decision-recording](skills/decision-recording/SKILL.md) |
+| Write or review PRs and commit messages that explain decisions | [decision-recording](skills/decision-recording/SKILL.md) |
 | Configure continuous-delivery pipelines and artifact handling | [continuous-delivery](skills/continuous-delivery/SKILL.md) |
-| Configure commit conventions and automatic version calculation | [versioning](skills/versioning/SKILL.md) |
+| Adopt Conventional Commits and Semantic Versioning, with optional automatic version calculation | [versioning](skills/versioning/SKILL.md) |
 | Set up commitlint and optionally require its check | [decision-recording](skills/decision-recording/SKILL.md) or [versioning](skills/versioning/SKILL.md) |
 | Configure GitHub repository settings and supporting `.github` files | [github-repo](skills/github-repo/SKILL.md) |
 
-Choose the practices that fit the request and the target repository. For example, a bug fix can use an existing regression test. Tracking it in an Issue, opening a PR, and enabling auto-merge each depend on the agreed scope and repository workflow.
+XP starts behavior changes with a failing test. Pair programming involves two people who agree on prompts and review the results together. Individual work can proceed independently.
 
-For documentation, follow the target repository's conventions and existing documents. The [placement guide](skills/documentation/references/placement.md) and [writing guide](skills/documentation/references/writing.md) include examples of directory READMEs, contributor guides, and feature specifications in Markdown with Gherkin.
+GitHub XP tracks features and their tasks in linked Issues. When the request includes integration, open a Draft PR on the first push, request review after local checks, enable auto-merge, and monitor through CI on the merged commit. A request to open a PR ends before enabling auto-merge.
 
-The [continuous-delivery examples](skills/continuous-delivery/references/workflow-design.md) cover PR and merge-queue checks, reusing verified artifacts, and separating deployment from release. The [versioning examples](skills/versioning/references/semantic-versioning.md) show how to calculate a version from commit history when the project uses automated numbering.
+Follow the target repository’s documentation conventions and existing documents. The [placement guide](skills/documentation/references/placement.md) sets defaults for new layouts, including [one Markdown with Gherkin file per feature](skills/documentation/references/writing.md#利用者に提供する機能の振る舞いを書く). Its directory README rules apply when organizing repository navigation.
+
+The [continuous-delivery guide](skills/continuous-delivery/references/workflow-design.md) covers deployment of each main push, reuse of verified artifacts, and manually initiated releases. The [versioning rules](skills/versioning/references/semantic-versioning.md) define how to select the next version and how to publish it when numbering is automated.
 
 [^skill-independence]: [Independent skill guidance and versioning responsibilities](https://github.com/daiksud/agents/issues/285).
 
@@ -89,7 +91,7 @@ apm install --global --target codex,copilot daiksud/agents/skills/github-repo
 
 Each repository manages its own rulesets and required checks. Installing a skill leaves those settings unchanged.
 
-[github-repo](skills/github-repo/SKILL.md) supports read-only diagnosis, changes to repository files, and settings updates. Its guides cover branch protection, security features, Actions permissions and lockfiles, Dependabot, Labeler, CODEOWNERS, templates, and contributor information. Apply the requested settings and check the effective values. File changes follow the target repository's delivery rules.
+[github-repo](skills/github-repo/SKILL.md) compares effective settings and repository files with personal MUST, SHOULD, and MAY criteria. Diagnosis is read-only. Apply only authorized changes and verify the resulting settings. File changes follow the target repository’s delivery rules.
 
 This repository requires `pass` for pull requests. [PR validation](.github/workflows/ci-pr.yml) follows `draft → commit-stage → ready → acceptance-stage → pass`: every run first attempts to convert the PR to Draft, rejects HTML comment openers in the PR body, runs approval-policy tests and Markdown lint, marks it Ready, and then checks local file links including frontmatter paths. Creation, new commits, reopening, and PR edits trigger validation. Each stage requires its predecessor to succeed; the final `pass` check rejects failed, cancelled, or skipped validation. There is no special handling for fork or Dependabot PRs: a denied state change fails the run instead of allowing validation to continue. [Main-push validation](.github/workflows/ci.yml) runs the same approval-policy tests and Markdown lint.
 
@@ -111,4 +113,4 @@ The approval workflow has no `workflow_call` entry point. CI owns its Draft/Read
 
 In this repository, follow the [local policy](docs/engineering-policies/change-records.md) and [PR template](.github/pull_request_template.md). Keep the opening decision and validation status, remove all HTML comments, and preserve the final PR title and body in the commit created at merge. `Not run` applies to discretionary checks. Required CI and the exclusions in [AGENTS.md](AGENTS.md) still apply.
 
-The [decision-recording](skills/decision-recording/references/commitlint.md) and [versioning](skills/versioning/references/commitlint.md) guides each include a sample PR workflow with pinned Bun and commitlint versions. Select the steps that match the project's commit conventions and merge method. If the check is required with a merge queue, report the required check for both PRs and merge groups.
+The [decision-recording](skills/decision-recording/references/commitlint.md) and [versioning](skills/versioning/references/commitlint.md) guides each bundle the same PR workflow. Both check the PR commits and the combined title and body unless the target repository explicitly specifies a different scope. A separate step rejects HTML comment openers anywhere in the PR body. If the check is required with a merge queue, report the required check for both PRs and merge groups.

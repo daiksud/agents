@@ -4,9 +4,9 @@
 
 ## 基本となる配置
 
-短い説明なら既存ページの一節で足りる。別々に探したり更新したりする話題は分ける。以下は新たに配置を決めるときの例。
+規約や既存文書で決まらない場合は、以下を標準とする。利用者向けの文書は種類別に、開発者向けの仕様や手順は `docs/development/` にまとめる。機能仕様を除き、必要になった分類から単一ファイルで始める。別々に探したり更新したりする話題が増えたら、例えば `docs/guides.md` を `docs/guides/` 配下の文書に分ける。
 
-| 読者の目的 | 配置例 |
+| 読者の目的 | 標準の配置 |
 | --- | --- |
 | 目的、導入条件、利用開始の方法を知る | ルートの `README.md` |
 | 概念や仕組みを理解する | `docs/concepts.md` |
@@ -21,15 +21,17 @@
 
 ## ディレクトリ案内の配置
 
-変更に着手する場所を見つけにくい場合は、親の案内やその場所の `README.md` から代表的な実装、テスト、詳しい手順へリンクすると役立つ。
+リポジトリ全体の構成案内を整備するときは、トップレベルの各ディレクトリに `README.md` を置く。下位では、実装パッケージ、ワークフロー、受け入れテストなど、開発者が変更に着手する場所を選ぶ。テストデータだけを置く小さなディレクトリは親の案内で説明する。既存のREADMEが同じ目的を果たす場合はそれを活かす。
 
-GitHubでは [`.github/README.md` がルートのREADMEより優先される](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes#about-readmes)。ルートの利用案内をトップに表示したい場合は、例えば `.github/CONTENTS.md` に開発者向けの案内を置ける。
+各READMEには、その場所に何があり、どんな変更のときに見るのかを短く書く。代表的な実装やテスト、詳しい仕様・手順へ相対リンクを張る。`CONTRIBUTING.md` などの開発者向け索引からトップレベルの案内へ、親の案内から主要な下位の案内へたどれるようにする。Markdownやリンクの検査がある場合は、新しい案内も対象に含める。
+
+GitHubでは `.github/README.md` がルートのREADMEより優先してリポジトリのトップに表示される。ルートの利用案内をトップに表示する場合は、`.github` の開発者向け案内だけを `.github/CONTENTS.md` とする。[GitHubのREADME表示順](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes#about-readmes)
 
 ## 機能仕様の対象と配置
 
-開発者が実装や検証で参照する仕様には、観測できる振る舞いを具体例で示す。短い規則は既存の仕様に追記できる。機能ごとにシナリオを管理するなら、`docs/development/features/*.feature.md` に[Markdown with Gherkinで書く例](writing.md#利用者に提供する機能の振る舞いを書く)が参考になる。
+利用者に提供するCLIやAPI、サービスの機能仕様には、観測できる振る舞いを具体例で示す。置き場や形式を新たに決める場合は、最初の機能から1機能1ファイルで `docs/development/features/*.feature.md` に[Markdown with Gherkinで書く](writing.md#利用者に提供する機能の振る舞いを書く)。
 
-公開APIやスキーマで定義済みの内容は、定義元を参照する。開発用スクリプトの使い方は、例えばそのスクリプトを使うセットアップやテストの手順で説明できる。
+公開APIやスキーマで定義済みの内容は、定義元を参照する。開発者だけが使うテスト補助やCI・保守用のスクリプトは機能仕様の対象外とし、必要に応じて開発手順で説明する。
 
 ## 実行指示と保守資料を分ける
 

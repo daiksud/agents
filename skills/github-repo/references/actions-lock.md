@@ -6,7 +6,9 @@ description: ワークフローの依存関係のロックファイルを導入�
 
 ## 対象範囲と前提条件
 
-推移的な依存関係も含めてActionの差し替えを防ぐには、`.github/workflows/actions.lock` を使える。ロックが固定するのは依存先で、コードの安全性は別途確認する。
+対象リポジトリでGitHub Actionsを使う場合は、`gh actions-lock` を使用し、`.github/workflows/actions.lock` をコミットする [MUST]。推移的な依存関係を含め、依存するActionが予期せず差し替わるリスクを減らすためのルールである。ロックは、選択した依存先のコードが安全であることの証明にはならない。
+
+この手順は依頼された範囲でのみ使う。診断は読み取りだけで行い、このスキルのインストールを依存関係や設定の変更への承認とは扱わない。アクセスできない対象、未対応の環境、ロック対象の不足は[操作と判定](operations.md)に従って報告する。説明なくSHA固定で代用せず、満たしていない要件を適合と判定しない。
 
 既存の認証とツールを活かす。GitHub CLIで公式拡張を新たに導入する場合は、認証済みの環境で `gh extension install github/gh-actions-lock` を使う。拡張はgithub.comとデータレジデンシー付きのGitHub Enterprise Cloudに対応し、GitHub Enterprise Serverには対応しない。ホスト別の認証やオプションは[拡張機能の利用ガイド](https://github.com/github/gh-actions-lock/blob/main/README.md)を参照する。
 

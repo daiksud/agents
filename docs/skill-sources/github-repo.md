@@ -103,7 +103,7 @@ Runtime material: [SKILL.md](../../skills/github-repo/SKILL.md) and [operations.
 
 | Source | Original annotation scope |
 | --- | --- |
-| [^requirement-levels][^optional-practices] | Distinguish the prerequisites of a selected feature from optional practices. The request and target repository determine which settings apply. |
+| [^requirement-levels][^optional-practices] | Personal MUST, SHOULD, and MAY criteria guide diagnosis. An unadopted MAY needs no exception or approval. Adopted or requested items retain prerequisite and verification requirements. |
 | [^repository-api] | Repository/security permissions, reads/updates, response meanings. |
 | [^rules-api] | Ruleset inheritance, bypass information, effective rules, updates. |
 | [^actions-permissions-api] | Administrative permissions and Actions permissions read/update contracts. |

@@ -7,6 +7,14 @@ description: GitHub ActionsのCI/CDを設計・改善するときに使う。PR�
 
 依頼と既存の運用に合わせて、どの変更を検証し、どの成果物をどこへ届けるかを決める。実行条件や権限が違う処理はジョブで分け、共通のステップにはComposite Action、ジョブ構成の共有には `workflow_call` が使える。
 
+## デプロイとリリース
+
+mainへの各pushで、更新後の先端SHA（`github.event.after`）を対象にデプロイする。サービスでは検証済みの成果物を本番環境へ展開する。任意の環境に全自動かボタン一つで展開できるようにする。CLIでは、そのSHAの検証済み成果物をGitHub ActionsのArtifactsに保存することをデプロイとする。
+
+リリースは利用者に変更を公開する操作で、手動で開始し、以降の処理は自動化する。サービスではフィーチャーフラグなどで配備済み機能の公開を切り替えられる。バグ修正などはデプロイと同時に公開してもよい。CLIでは対象のmainのSHAに正式版のタグを付け、GitHub Releaseで公開する。
+
+コミット履歴から自動採番する場合は、[リリースバージョン](references/workflow-design.md#リリースバージョン)を決めてから公開する成果物を選ぶ。
+
 ## 構成例
 
 | イベント | ワークフロー例 | 処理 |
@@ -15,8 +23,6 @@ description: GitHub ActionsのCI/CDを設計・改善するときに使う。PR�
 | マージキューの `merge_group: checks_requested` | `merge-queue.yml` | グループのhead SHAで検証し、候補成果物を検査する（`inspection`） |
 | mainへの `push` | `push.yml` | 更新後の先端SHAに対応する検証済み成果物を再利用するか、生成・検査して配備する（`deployment`） |
 | 手動起動の `workflow_dispatch` | `release.yml` | 配備済み機能を有効にする、または正式版を公開する（`release`） |
-
-デプロイ（環境への配備）とリリース（利用者への公開）は同時に行える。公開時期を分けるなら、サービスはフィーチャーフラグで切り替え、CLIは検査したバイナリをActionsのArtifactsに保存して後からGitHub Releaseで公開する、といった方法がある。
 
 ## 設計上の判断
 
