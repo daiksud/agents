@@ -13,7 +13,7 @@
 
 ## 統合の順序
 
-統合を担当する最下段の未統合PRを1件ずつ扱う。[オートマージの入力](https://docs.github.com/en/graphql/reference/pulls#enablepullrequestautomergeinput)で `includeStack: true` を指定すると、対象より下の未統合PRも含まれる。[スタックのマージ仕様](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/merging-stacked-pull-requests)
+統合を担当する最下段の未統合PRを1件ずつ扱う。各PRの[統合の条件](integration-and-recovery.md#統合の予約と記録)は予約を復元するときにも適用する。[オートマージの入力](https://docs.github.com/en/graphql/reference/pulls#enablepullrequestautomergeinput)で `includeStack: true` を指定すると、対象より下の未統合PRも含まれる。[スタックのマージ仕様](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/merging-stacked-pull-requests)
 
 [非同期マージAPI](https://docs.github.com/en/rest/pulls/pulls#merge-a-pull-request-asynchronously)で直接マージする場合（`merge_action=direct_merge`）は受付時に返るUUIDで完了結果を取得する。キュー経由（`merge_action=merge_queue` と `sha`）の `enqueued` は登録完了を示す。
 
