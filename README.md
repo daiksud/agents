@@ -45,11 +45,11 @@ The skills below are installable through APM. Each is independently usable witho
 
 XP starts behavior changes with a failing test, prioritizes recovery when shared builds or tests fail, and recommends human pair programming (two people agreeing on prompts and reviewing results together, with AI as a shared tool) while allowing solo developers to proceed independently.
 
-GitHub XP tracks features and tasks in linked Issues and integrates small changes continuously through auto-merge, stacked PRs, and CI verification on each merged commit. Narrower requested boundaries (such as opening a PR before auto-merge) stop at that boundary, and CI failures suspend ongoing development and downstream integration until recovery succeeds.
+GitHub XP tracks features and tasks in linked Issues. Development normally continues through auto-merge and [CI verification on each merged commit](skills/github-xp/references/integration-and-recovery.md#マージ後のciを確認する). CI failures pause development and downstream integration until recovery succeeds. Monitoring alone is read-only, even on failure. When asked only to open a [stacked PR](skills/github-xp/references/stacked-prs.md), leave auto-merge and queue settings on other PRs untouched.
 
 Follow the target repository’s documentation conventions and existing documents. The [placement guide](skills/documentation/references/placement.md) sets defaults for new layouts, including [one Markdown with Gherkin file per feature](skills/documentation/references/writing.md#利用者に提供する機能の振る舞いを書く). Its directory README rules apply when organizing repository navigation.
 
-The [continuous-delivery guide](skills/continuous-delivery/references/workflow-design.md) covers deployment of each main push, reuse of verified artifacts, and manually initiated releases with versions calculated automatically from commit history. The [versioning rules](skills/versioning/references/semantic-versioning.md) define how to select and publish the next version using Conventional Commits and Semantic Versioning, while supporting requests scoped to commit conventions and linting.
+The [continuous-delivery guide](skills/continuous-delivery/references/workflow-design.md) covers deployment of each main push, reuse of verified artifacts, and manually initiated releases with versions calculated automatically from commit history. The [versioning rules](skills/versioning/references/semantic-versioning.md) include [examples for checking the calculated version](skills/versioning/references/semantic-versioning.md#採番の検証例). Requests for commit conventions and linting alone stay within that scope.
 
 [^skill-independence]: [Independent skill guidance and versioning responsibilities](https://github.com/daiksud/agents/issues/285).
 

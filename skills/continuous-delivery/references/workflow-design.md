@@ -4,6 +4,17 @@ title: ワークフロー設計
 description: GitHub Actionsで必須チェック、リリースバージョン、検証済み成果物の再利用を設計する。
 ---
 
+## イベント別の構成例
+
+| イベント | ワークフロー例 | 処理 |
+| --- | --- | --- |
+| `pull_request` | `pr.yml` | ビルド、lint、テストなどで変更を検証する（`screening`） |
+| マージキューの `merge_group: checks_requested` | `merge-queue.yml` | グループのhead SHAで基本検証（`screening`）と候補成果物の検査（`inspection`）を行う |
+| mainへの `push` | `push.yml` | 更新後の先端SHAに対応する検証済み成果物を再利用するか、生成・検査して配備する（`deployment`） |
+| 手動起動の `workflow_dispatch` | `release.yml` | 配備済み機能を有効にする、または正式版を公開する（`release`） |
+
+共通のステップにはComposite Action、ジョブ構成の共有には `workflow_call` が使える。
+
 ## アクションの入出力
 
 - `uses: ./.github/actions/...` はcheckoutしたrefのファイルを実行する。特権ジョブでは[コードの信頼境界](hardening.md)に注意する。
