@@ -15,7 +15,7 @@ sources:
 
 ## Purpose and runtime documents
 
-These are maintainer notes for [code-review](../../archived-skills/code-review/SKILL.md). Runtime entry points and task references retain the instructions needed for execution; this document preserves attribution and background for maintenance. Any source-check dates below are retained history, not new verification performed during this separation.
+These notes map the guidance in [code-review](../../skills/code-review/SKILL.md) to its sources for maintainers.
 
 ### Source mapping
 
@@ -23,15 +23,15 @@ Source IDs are preserved from the original files, including aliases for the same
 
 | Runtime document or original catalog | Source IDs |
 | --- | --- |
-| [references/review-guidance.md](../../archived-skills/code-review/references/review-guidance.md) | [^github-instructions-code-review-generic-instructions-md], [^fowler-beck-design-rules], [^fowler-yagni] |
+| [Review criteria](../../skills/code-review/references/review-guidance.md) | [^github-instructions-code-review-generic-instructions-md], [^fowler-beck-design-rules], [^fowler-yagni] |
 
 ## Sources and application policy
 
 Referenced the quality perspectives, overall-to-detail investigation, and concrete constructive reporting in GitHub awesome-copilot's Generic Code Review Instructions.[^github-instructions-code-review-generic-instructions-md]
 
-Using Martin Fowler's Beck Design Rules[^fowler-beck-design-rules] and Yagni[^fowler-yagni], established five perspectives for investigating complexity unnecessary for current requirements. These are this skill's application examples; the originals do not uniformly prohibit each structure.
+Martin Fowler's Beck Design Rules[^fowler-beck-design-rules] and Yagni[^fowler-yagni] inform the assessment of complexity against current requirements and actual maintenance work.
 
-This skill evaluates the simplest design meeting current requirements and safety for actual changes, assigning P0–P3 severity by impact. Do not directly apply the sources' area-specific severities, line-count guidance, or Copilot frontmatter. Report review results as judgments within checked scope; do not decide GitHub approval or merge.
+The skill uses P0–P3 as an example of rating impact when the project has no severity scale. Findings describe the reviewed scope. Approval and merge decisions remain with the responsible parties.
 
 ## Retained source annotations
 
@@ -49,6 +49,6 @@ These annotations preserve the original per-file attribution and checking detail
 
 ## Change-record policy adoption
 
-[Review](../../archived-skills/code-review/SKILL.md) and its PR-record guidance apply the agreement in [Issue #253](https://github.com/daiksud/agents/issues/253).[^change-record-agreement] The current rationale and boundaries live in [Change records policy](../engineering-policies/change-records.md): actual validation reporting is required while execution is discretionary unless independently required; PRs/commits retain historical judgment and topical policies retain current guidance. This adoption does not establish renewed checking of the external sources above.
+[PR record review](../../skills/code-review/references/review-guidance.md#prの記録を評価する) follows the agreement in [Issue #253](https://github.com/daiksud/agents/issues/253).[^change-record-agreement] The [change records policy](../engineering-policies/change-records.md) requires accurate validation status and distinguishes discretionary checks from required CI and agreed acceptance conditions.
 
 [^change-record-agreement]: Owner-agreed change-record policy and implementation scope in Issue #253.

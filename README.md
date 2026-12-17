@@ -36,7 +36,9 @@ The skills below are installable through APM. Each is independently usable witho
 | Write, organize, and maintain user and contributor documentation | [documentation](skills/documentation/SKILL.md) |
 | Use Extreme Programming practices individually or with a team | [extreme-programming](skills/extreme-programming/SKILL.md) |
 | Manage feature requirements, tasks, and incremental integration on GitHub using XP | [github-xp](skills/github-xp/SKILL.md) |
-| Design tests around observable behavior, reproduce regressions, and diagnose flaky tests | [testing](skills/testing/SKILL.md) |
+| Design tests for observable behavior, assess fault detection, reproduce regressions, and diagnose flaky tests | [testing](skills/testing/SKILL.md) |
+| Review a change for regressions, security risks, and obstacles to maintenance without modifying it | [code-review](skills/code-review/SKILL.md) |
+| Assess or restrict a coding agent’s access to data, tools, and external services | [agent-security](skills/agent-security/SKILL.md) |
 | Write or review PRs and commit messages that explain decisions | [decision-recording](skills/decision-recording/SKILL.md) |
 | Configure continuous-delivery pipelines and artifact handling | [continuous-delivery](skills/continuous-delivery/SKILL.md) |
 | Configure Conventional Commits, Semantic Versioning, and automatic version calculation | [versioning](skills/versioning/SKILL.md) |
@@ -45,7 +47,7 @@ The skills below are installable through APM. Each is independently usable witho
 
 XP starts behavior changes with a failing test, prioritizes recovery when shared builds or tests fail, and recommends human pair programming (two people agreeing on prompts and reviewing results together, with AI as a shared tool) while allowing solo developers to proceed independently.
 
-GitHub XP tracks features and tasks in linked Issues. Development normally continues through auto-merge and [CI verification on each merged commit](skills/github-xp/references/integration-and-recovery.md#マージ後のciを確認する). CI failures pause development and downstream integration until recovery succeeds. Monitoring alone is read-only, even on failure. When asked only to open a [stacked PR](skills/github-xp/references/stacked-prs.md), leave auto-merge and queue settings on other PRs untouched.
+GitHub XP tracks features and tasks in linked Issues. Development normally continues through auto-merge and [CI verification on each merged commit](skills/github-xp/references/integration-and-recovery.md#マージ後のciを確認する). A change that needs a human decision must wait for that decision before merging, even if automated reviews pass. CI failures pause development and downstream integration until recovery succeeds. Monitoring alone is read-only, even on failure. When asked only to open a [stacked PR](skills/github-xp/references/stacked-prs.md), leave auto-merge and queue settings on other PRs untouched.
 
 Follow the target repository’s documentation conventions and existing documents. The [placement guide](skills/documentation/references/placement.md) sets defaults for new layouts, including [one Markdown with Gherkin file per feature](skills/documentation/references/writing.md#利用者に提供する機能の振る舞いを書く). Its directory README rules apply when organizing repository navigation.
 
@@ -55,7 +57,7 @@ The [continuous-delivery guide](skills/continuous-delivery/references/workflow-d
 
 ## Temporarily archived skills
 
-The following bundles are preserved under `archived-skills/` for later refinement. APM's automatic discovery installs skills from the root `skills/` directory, not `archived-skills/`, so these eight bundles are excluded from this package's installation.
+APM discovers installable skills under `skills/`. The following bundles remain under `archived-skills/` for later refinement and are excluded from installation.
 
 | Task | Archived skill |
 | --- | --- |
@@ -66,7 +68,6 @@ The following bundles are preserved under `archived-skills/` for later refinemen
 | Implement behavior and contracts | [software-development](archived-skills/software-development/SKILL.md) |
 | Consult archived authoring and structured-specification guidance | [document-authoring](archived-skills/document-authoring/SKILL.md) |
 | Deliver approved changes through PRs, review, CI, and main verification | [change-delivery](archived-skills/change-delivery/SKILL.md) |
-| Review changes without modifying them | [code-review](archived-skills/code-review/SKILL.md) |
 
 Use [documentation](skills/documentation/SKILL.md) for current documentation work. The archived `document-authoring` bundle remains available as reference material and is excluded from package installation.
 
