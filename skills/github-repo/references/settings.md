@@ -103,7 +103,7 @@ MUST／SHOULD／MAYの意味はスキル本体の定義に従う。期待値と�
 
 **MUST、Actionsを使う場合:** [Actionsのロック](actions-lock.md)に従って `gh actions-lock` を導入し、`Settings` → `Actions` → `General` にあるGitHubの標準機能 `Require actions to be pinned to a full-length commit SHA` を有効にする。有効なロックファイルはロック対象のActionについてこのポリシーを満たす。読みやすいタグ参照を、さらにSHAの直接指定へ書き換える必要はない。外部の再利用可能ワークフローを呼び出す参照はロックされないため、別途完全長SHAで固定する。
 
-`GET /repos/{owner}/{repo}/actions/permissions` の `sha_pinning_required`、またはUIを確認する。前提となるファイルのPRとチェックを完了してから強制し、デフォルトブランチだけでなく、使用中のブランチや呼び出すワークフローも調べる。実行経路を確認できていない場合は、強制する準備ができていないものとして扱う。Actionsが無効であっても、断りなく有効にしてよい理由にはならない。
+`GET /repos/{owner}/{repo}/actions/permissions` の `sha_pinning_required`、またはUIを確認する。前提となるファイルを導入先の手順で反映してから強制し、デフォルトブランチだけでなく、使用中のブランチや呼び出すワークフローも調べる。実行経路を確認できていない場合は、強制する準備ができていないものとして扱う。Actionsが無効であっても、断りなく有効にしてよい理由にはならない。
 
 変更直前に設定を取得し、必須の `enabled` と既存の `allowed_actions` を維持して、`PUT /repos/{owner}/{repo}/actions/permissions` で `sha_pinning_required=true` を設定する。許可リストや上位のポリシーを緩めない。適用後に設定とワークフローを再取得する。GitHub標準のSHA固定の強制は、再利用可能ワークフローの呼び出し参照を対象に含めず、ロックファイルが必要な依存関係を網羅している証拠にもならない。
 

@@ -57,12 +57,12 @@ sources:
 | --- | --- |
 | [コミットの形式](../../skills/versioning/references/conventional-commits.md) | Conventional Commitsは件名、本文、フッターと破壊的変更の表記を定める。PRタイトルへの適用と、最終タイトル・本文の検査はこのスキルの運用方針であり、規格自体の必須条件ではない。[^conventional-commits][^recording-source] |
 | [更新規則](../../skills/versioning/references/semantic-versioning.md) | SemVerは公開APIの互換性、非推奨化、下位番号のリセットを定める。Conventional Commitsは `feat`、`fix`、破壊的変更を採番に対応付ける。[^semver][^conventional-commits] このスキルでは、互換性を保つ公開APIの非推奨化を `feat` で記録し、minorとする。速度改善の `perf` もminorとする。機能を変えずに利用者への配布物を変える変更はpatch、配布物が変わらない `docs`・`test`・`ci` は更新対象外とする。 |
-| 計算する履歴 | 対象SHAと前回の正式リリースタグを固定し、完全なコミットメッセージを解析する。checkoutの `fetch-depth: 0` は履歴とタグの取得に使う。[^agents-release-versioning][^actions-checkout] |
+| 計算する履歴 | 対象SHAと前回の正式リリースタグを固定し、完全なコミットメッセージを解析する。同じ製品・系列の計算から公開までを直列化し、番号の手動上書きを禁止する。履歴不足や解析失敗では公開を止める。checkoutの `fetch-depth: 0` は履歴とタグの取得に使う。[^agents-release-versioning][^actions-checkout] |
 | 初回・0.x・プレリリース | SemVerは `0.x` とプレリリースを認める。このスキルでは初めて更新対象があるときに `v0.1.0` を公開し、以後 `0.x` の破壊的変更はminorとする。semantic-releaseはmajor 0の特別な扱いをサポートしないため、この規則に対応する計算ツールを選ぶ。[^semver][^semantic-release-faq] |
 | v1への昇格 | GitHub Actionsの `workflow_dispatch` はboolean入力を `inputs` で真偽値として参照できる。[^github-workflow-dispatch-inputs] このスキルでは `0.x` のリリースワークフローに既定値falseの `promote to v1` チェックボックスを設ける。選択すると追加の変更がなくても `v1.0.0` を公開し、公開に成功した後で入力と昇格処理を削除する。 |
 | パーサーと計算ツール | commitlintのconventional設定はConventional Commitsのプリセットを使う。commit-analyzerは `angular` が既定で、独自規則に一致しない場合は既定規則を適用する。既定では `perf` がpatchになるため、minorを明示する。破壊的変更はどのtypeでも優先し、配布物の差分も判定に使う。[^commitlint-configuration][^semantic-release-commit-analyzer] |
 | [commitlintの設定](../../skills/versioning/references/commitlint.md) | 標準の設定探索は `commitlint.config.mjs` や `package.json` の `commitlint` を扱う。`--default-config` はルールが見つからない場合の内蔵設定を選ぶ。既存設定を尊重し、設定エラーを標準設定への切り替えで隠さない。[^commitlint-configuration][^commitlint-cli] |
-| [ワークフロー](../../skills/versioning/assets/commitlint.yml) | PRのコミット範囲とタイトル・本文を検査する。別のステップで、PR本文にHTMLコメントの開始記号が残っていないことを確認する。Bun `1.4.4`、commitlint `21.2.4`、外部ActionのSHAを固定する。バージョン指定付きのbunxはローカルCLIを選ばず、`--bun` は実行ランタイムを指定する。[^commitlint-workflow-source][^commitlint-ci][^setup-bun][^bunx] |
+| [ワークフロー](../../skills/versioning/assets/commitlint.yml) | PR内の各コミットとタイトル・本文の組み合わせを検査する。導入先に異なる検査範囲が明記されている場合だけ調整する。別のステップで、PR本文にHTMLコメントの開始記号が残っていないことを確認する。Bun `1.4.4`、commitlint `21.2.4`、外部ActionのSHAを固定する。バージョン指定付きのbunxはローカルCLIを選ばず、`--bun` は実行ランタイムを指定する。[^commitlint-workflow-source][^commitlint-ci][^setup-bun][^bunx] |
 | 必須チェック | 同梱の `commitlint` はPRで結果を報告する。GitHubのマージキューでは `merge_group` にも必須チェックの結果が要る。このスキルではPRでcommitlintと製品の基本検証、キューでグループの基本検証と成果物検査を集約し、両イベントで結果を確認してから必須条件を切り替える。[^github-required-checks][^github-merge-queue] |
 
 [^agents-versioning]: [独立スキル作成の目的と範囲](https://github.com/daiksud/agents/issues/281)。

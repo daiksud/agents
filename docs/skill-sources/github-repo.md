@@ -103,7 +103,7 @@ Runtime material: [SKILL.md](../../skills/github-repo/SKILL.md) and [operations.
 
 | Source | Original annotation scope |
 | --- | --- |
-| [^requirement-levels][^optional-practices] | Local MUST/SHOULD/MAY adoption levels; an unadopted MAY is optional, not a defect, incomplete work, or an exception requiring approval. Adopted or requested items retain prerequisite and verification requirements. |
+| [^requirement-levels][^optional-practices] | Personal MUST, SHOULD, and MAY criteria guide diagnosis. An unadopted MAY needs no exception or approval. Adopted or requested items retain prerequisite and verification requirements. |
 | [^repository-api] | Repository/security permissions, reads/updates, response meanings. |
 | [^rules-api] | Ruleset inheritance, bypass information, effective rules, updates. |
 | [^actions-permissions-api] | Administrative permissions and Actions permissions read/update contracts. |
@@ -205,7 +205,7 @@ Former source catalog: `skills/github-repo/references/sources.md`. Its adoption 
 
 Five expectations, single-repository scope, free conditions, and preserving existing protection are personal choices, not universal requirements, other-repository review policy, or purchase instructions.[^personal-policy]
 
-Specification checking date at authoring: 2026-09-28. This proves neither human review, target conformance, nor actual setting-application tests. GitHub Docs change; recheck free scope, availability, APIs, permissions, and UI names at execution time, recording observations in target diagnosis.
+Specification checking date at authoring: 2026-09-28. This proves neither human review, target conformance, nor actual setting-application tests. For a current diagnosis, verify the service conditions and permissions relevant to the request.
 
 ### Choose necessary material
 
@@ -218,7 +218,7 @@ Specification checking date at authoring: 2026-09-28. This proves neither human 
 | Free security | Read standard lists and product availability per feature; do not generalize public-free features to entire products/private repos.[^security-features][^advanced-security] |
 | CodeQL setup/results | Separate default/advanced setup, acceptance, completion, analysis.[^code-scanning-api] |
 
-Bundled material: [Standards](../../skills/github-repo/references/settings.md), [Security](../../skills/github-repo/references/security.md), [Operations](../../skills/github-repo/references/operations.md), [Repository files](../../skills/github-repo/references/repository-files.md), and [Actions lockfiles](../../skills/github-repo/references/actions-lock.md). The skill contains its own setting prerequisites, file-adoption procedures, and delivery requirements. Skill-selection guidance is maintained in the [README](../../README.md#skills-and-github-protection-settings).[^skill-independence][^standalone-scope]
+Bundled material: [Standards](../../skills/github-repo/references/settings.md), [Security](../../skills/github-repo/references/security.md), [Operations](../../skills/github-repo/references/operations.md), [Repository files](../../skills/github-repo/references/repository-files.md), and [Actions lockfiles](../../skills/github-repo/references/actions-lock.md). The skill covers prerequisites and how to check effective settings. Skill-selection guidance is maintained in the [README](../../README.md#skills-and-github-protection-settings).[^skill-independence][^standalone-scope]
 
 For official/UI/API disagreements preserve confirmed scope/differences without filling unverified specifications/endpoints. Unknown costs, permissions, or destructive effects justify holding affected operations even within approval.
 
@@ -265,7 +265,7 @@ For official/UI/API disagreements preserve confirmed scope/differences without f
 
 ## Decision recording settings
 
-The [GitHub repository setting path](../../skills/github-repo/references/settings.md#prとマージコミットのメッセージを揃える) locally defines the merge methods, message fields, and readback steps needed within the authorized settings scope. Related skill responsibilities are described in the [README](../../README.md#skills-and-github-protection-settings); github-repo's execution uses its own guidance.[^skill-independence] Consumer file changes retain ordinary PR, review, CI, and main-verification requirements.
+The [GitHub repository setting path](../../skills/github-repo/references/settings.md#prとマージコミットのメッセージを揃える) locally defines the merge methods, message fields, and readback steps needed within the authorized settings scope. Related skill responsibilities are described in the [README](../../README.md#skills-and-github-protection-settings); github-repo's execution uses its own guidance.[^skill-independence] File changes follow the target repository’s delivery rules.
 
 The repository API documents the title and body fields for each enabled merge method. A request to save PR messages can be fulfilled by updating that pair. Native stacks use the asynchronous merge API. Its message overrides apply to direct merges, and an `enqueued` result requires following the PR to determine whether it merged. [Repository settings API](https://docs.github.com/en/rest/repos/repos#update-a-repository), [stacked PR merges](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/merging-stacked-pull-requests), and [asynchronous merge API](https://docs.github.com/en/rest/pulls/pulls#merge-a-pull-request-asynchronously).
 
