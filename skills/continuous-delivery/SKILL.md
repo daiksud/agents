@@ -1,6 +1,6 @@
 ---
 name: continuous-delivery
-description: GitHub ActionsのCI/CDを設計・改善するときに使う。PRやマージキューの検証、成果物の再利用、デプロイ、リリースを扱う。
+description: GitHub ActionsのCI/CDを設計・改善するときに使う。PRやマージキューの検証、検証済み成果物の再利用、自動バージョン計算の組み込み、デプロイとリリースの分離を扱う。
 ---
 
 # GitHub Actionsで継続的デリバリーを実践する
@@ -13,14 +13,14 @@ mainへの各pushで、更新後の先端SHA（`github.event.after`）を対象�
 
 リリースは利用者に変更を公開する操作で、手動で開始し、以降の処理は自動化する。サービスではフィーチャーフラグなどで配備済み機能の公開を切り替えられる。バグ修正などはデプロイと同時に公開してもよい。CLIでは対象のmainのSHAに正式版のタグを付け、GitHub Releaseで公開する。
 
-コミット履歴から自動採番する場合は、[リリースバージョン](references/workflow-design.md#リリースバージョン)を決めてから公開する成果物を選ぶ。
+バージョン番号には[Semantic Versioning](https://semver.org/spec/v2.0.0.html)、コミットメッセージには[Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)を強く推奨する。リリースでは採用した規則に従い、コミット履歴から次の[リリースバージョン](references/workflow-design.md#リリースバージョン)を自動計算してから公開する成果物を選ぶ。
 
 ## 構成例
 
 | イベント | ワークフロー例 | 処理 |
 | --- | --- | --- |
 | `pull_request` | `pr.yml` | ビルド、lint、テストなどで変更を検証する（`screening`） |
-| マージキューの `merge_group: checks_requested` | `merge-queue.yml` | グループのhead SHAで検証し、候補成果物を検査する（`inspection`） |
+| マージキューの `merge_group: checks_requested` | `merge-queue.yml` | グループのhead SHAで基本検証（`screening`）と候補成果物の検査（`inspection`）を行う |
 | mainへの `push` | `push.yml` | 更新後の先端SHAに対応する検証済み成果物を再利用するか、生成・検査して配備する（`deployment`） |
 | 手動起動の `workflow_dispatch` | `release.yml` | 配備済み機能を有効にする、または正式版を公開する（`release`） |
 

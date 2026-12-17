@@ -27,7 +27,7 @@ bunx --bun --package @commitlint/cli@21.2.4 commitlint --default-config
 
 [標準の設定探索](https://commitlint.js.org/reference/configuration.html)で `commitlint.config.mjs`、`.commitlintrc`、`package.json` などの設定を利用できる。[`--default-config`](https://commitlint.js.org/reference/cli.html) はルールが見つからない場合に内蔵の `@commitlint/config-conventional` を使う。既存の設定が外部プリセットやプラグインを参照する場合は、その依存関係を用意する。設定や依存の読み込み失敗を既定値で隠さない。
 
-PRの文字列は環境変数経由で引用して渡す。PR由来の設定ファイルはコードを実行できるため、読み取り権限に絞り、シークレットや書き込み権限を持つジョブから分離する。
+PRの文字列は環境変数経由で引用して渡す。PR由来の設定ファイルはコードを実行できるため、読み取り権限に絞り、シークレットや書き込み権限を持つジョブから分離する。Draft状態や変更ファイルによるスキップを設けない。
 
 ## commitlintを必須チェックにする
 

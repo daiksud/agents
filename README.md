@@ -39,17 +39,17 @@ The skills below are installable through APM. Each is independently usable witho
 | Design tests around observable behavior, reproduce regressions, and diagnose flaky tests | [testing](skills/testing/SKILL.md) |
 | Write or review PRs and commit messages that explain decisions | [decision-recording](skills/decision-recording/SKILL.md) |
 | Configure continuous-delivery pipelines and artifact handling | [continuous-delivery](skills/continuous-delivery/SKILL.md) |
-| Adopt Conventional Commits and Semantic Versioning, with optional automatic version calculation | [versioning](skills/versioning/SKILL.md) |
+| Configure Conventional Commits, Semantic Versioning, and automatic version calculation | [versioning](skills/versioning/SKILL.md) |
 | Set up commitlint and optionally require its check | [decision-recording](skills/decision-recording/SKILL.md) or [versioning](skills/versioning/SKILL.md) |
 | Configure GitHub repository settings and supporting `.github` files | [github-repo](skills/github-repo/SKILL.md) |
 
-XP starts behavior changes with a failing test. Pair programming involves two people who agree on prompts and review the results together. Individual work can proceed independently.
+XP starts behavior changes with a failing test, prioritizes recovery when shared builds or tests fail, and recommends human pair programming (two people agreeing on prompts and reviewing results together, with AI as a shared tool) while allowing solo developers to proceed independently.
 
-GitHub XP tracks features and their tasks in linked Issues. When the request includes integration, open a Draft PR on the first push, request review after local checks, enable auto-merge, and monitor through CI on the merged commit. A request to open a PR ends before enabling auto-merge.
+GitHub XP tracks features and tasks in linked Issues and integrates small changes continuously through auto-merge, stacked PRs, and CI verification on each merged commit. Narrower requested boundaries (such as opening a PR before auto-merge) stop at that boundary, and CI failures suspend ongoing development and downstream integration until recovery succeeds.
 
 Follow the target repository’s documentation conventions and existing documents. The [placement guide](skills/documentation/references/placement.md) sets defaults for new layouts, including [one Markdown with Gherkin file per feature](skills/documentation/references/writing.md#利用者に提供する機能の振る舞いを書く). Its directory README rules apply when organizing repository navigation.
 
-The [continuous-delivery guide](skills/continuous-delivery/references/workflow-design.md) covers deployment of each main push, reuse of verified artifacts, and manually initiated releases. The [versioning rules](skills/versioning/references/semantic-versioning.md) define how to select the next version and how to publish it when numbering is automated.
+The [continuous-delivery guide](skills/continuous-delivery/references/workflow-design.md) covers deployment of each main push, reuse of verified artifacts, and manually initiated releases with versions calculated automatically from commit history. The [versioning rules](skills/versioning/references/semantic-versioning.md) define how to select and publish the next version using Conventional Commits and Semantic Versioning, while supporting requests scoped to commit conventions and linting.
 
 [^skill-independence]: [Independent skill guidance and versioning responsibilities](https://github.com/daiksud/agents/issues/285).
 

@@ -12,7 +12,7 @@ sources:
 
 ## How the documentation is divided
 
-Skill entry points describe when to use each skill and how to select relevant practices. Operational references bundled with each skill provide the definitions, examples, and detailed procedures needed at a specific stage. Existing source and maintenance notes remain available below.[^guidance-separation]
+Skill entry points and bundled references state adopted policies, completion goals, constraints, and non-inferable platform or domain facts rather than prescribing step-by-step execution procedures. Entry points cover when to use each skill, core practices, and scope boundaries; operational references and assets bundled with each skill provide topic-specific criteria, platform constraints, examples, and templates. Existing source and maintenance notes remain available below.[^guidance-separation]
 
 Current authoring guidance lives in [documentation](../skills/documentation/SKILL.md), with bundled [placement](../skills/documentation/references/placement.md) and [writing](../skills/documentation/references/writing.md) guidance. Keep effective rules and necessary citations with the explanation that uses them; keep adoption comparisons and history in PRs/commits. A separate source catalog is not required for each skill. When consolidating existing notes, preserve unique current guidance and required attribution before removing redundant material. Historical checking dates remain historical, and file reorganization does not establish renewed verification.
 
