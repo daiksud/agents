@@ -15,6 +15,6 @@
 
 統合を担当する最下段の未統合PRを1件ずつ扱う。[オートマージの入力](https://docs.github.com/en/graphql/reference/pulls#enablepullrequestautomergeinput)で `includeStack: true` を指定すると、対象より下の未統合PRも含まれる。[スタックのマージ仕様](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/merging-stacked-pull-requests)
 
-[非同期マージAPI](https://docs.github.com/en/rest/pulls/pulls#merge-a-pull-request-asynchronously)で直接マージする場合（`merge_action=direct_merge`）は受付時に返るUUIDで完了結果を取得する。キュー経由（`merge_action=merge_queue` と `sha`）の `enqueued` は登録完了を示す。どちらも[実際のマージと統合コミットのCI成功](integration-and-recovery.md#マージ後のciを確認する)を確認してから、次のPRのオートマージ、キュー投入、マージに進む。
+[非同期マージAPI](https://docs.github.com/en/rest/pulls/pulls#merge-a-pull-request-asynchronously)で直接マージする場合（`merge_action=direct_merge`）は受付時に返るUUIDで完了結果を取得する。キュー経由（`merge_action=merge_queue` と `sha`）の `enqueued` は登録完了を示す。
 
-先行PRの変更や統合後は、後続PRのベース、差分、CI、承認を確認し、依頼の範囲で更新する。保護ルールを回避しない。
+先行PRの変更や統合後は、後続PRのベース、差分、CI、承認を確認し、依頼の範囲で更新する。保護ルールを守り、先行PRの実際のマージと[マージ後CIの成功](integration-and-recovery.md#マージ後のciを確認する)を確認してから、次のPRのオートマージ、キュー投入、マージに進む。失敗時は[復旧後の再開条件](integration-and-recovery.md#ci失敗時の復旧)に従い、修正コミットのCIが成功して依存先の変更が揃えば次に進める。

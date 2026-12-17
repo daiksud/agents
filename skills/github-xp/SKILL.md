@@ -7,14 +7,14 @@ description: GitHubでエクストリームプログラミング（XP）を実�
 
 ## 依頼の範囲と完了条件
 
-開発依頼の既定のゴールは、実装と検証を経てメインラインへ統合し、マージ後のCI成功を確認すること。依頼で範囲が絞られていれば、その境界を優先する。先行・後続のPRも、変更してよい範囲をPRごとに判断する。
+開発依頼の既定のゴールは、実装と検証を経てメインラインへ統合し、マージ後のCI成功まで確認すること。失敗した場合は[復旧後のCIと変更の有効性](references/integration-and-recovery.md#ci失敗時の復旧)を確かめる。依頼で範囲が絞られていれば、その境界を優先する。先行・後続のPRも、変更してよい範囲をPRごとに判断する。
 
 | 依頼 | 完了条件 | 変更できる範囲 |
 | --- | --- | --- |
 | 要求整理のみ | 要求と受け入れ条件を示す | 依頼された記録だけ |
 | PR作成まで | PRを作成し、URLを伝える | 対象の変更とPRの作成まで。オートマージの操作、キュー投入、マージは行わない |
 | 監視のみ | 指定された状態を確認して報告する | 読み取りのみ。CI失敗時も修正、再実行、レビュー依頼、IssueやPRの更新は行わない |
-| 統合まで | 各PRのマージ結果と統合コミットのCI成功をリンク付きで報告する | 対象の変更、レビュー対応、統合、CIの復旧 |
+| 統合まで | 各PRのマージ結果、マージ後CI、必要になった復旧の結果をリンク付きで報告する | 対象の変更、レビュー対応、統合、CIの復旧 |
 
 ## 機能開発とIssueの管理
 
@@ -23,7 +23,7 @@ description: GitHubでエクストリームプログラミング（XP）を実�
 - 次に試せる小さな成果と完了条件をTask Issueに書き、Featureの[Sub-issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/adding-sub-issues)として登録する。実装や検証で得た知見を要求と次のTaskに反映する。
 - 独立した修正やリファクタリングには親Featureがなくてもよい。既存のIssueやPRを活かし、依頼範囲に合わせて追跡する。
 - [Issueステータス](https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issue-statuses)は自動更新を活かし、実際の進捗とずれたら更新する。一つのTaskが `In review` でも、実装が続くFeatureは `In progress` のままでよい。
-- 複数の機能を見渡して作業を選ぶときは、既存のProjectsの[`Parent issue`](https://docs.github.com/en/issues/planning-and-tracking-with-projects/understanding-fields/about-parent-issue-and-sub-issue-progress-fields)でグループ化できる。[ステータスの同期](https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issue-statuses#syncing-statuses-with-projects)が有効なら、`Done` への移動でもIssueが閉じるため、先に完了条件とマージ後CIの成功を確認する。
+- 複数の機能を見渡して作業を選ぶときは、既存のProjectsの[`Parent issue`](https://docs.github.com/en/issues/planning-and-tracking-with-projects/understanding-fields/about-parent-issue-and-sub-issue-progress-fields)でグループ化できる。[ステータスの同期](https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issue-statuses#syncing-statuses-with-projects)が有効なら、`Done` への移動でもIssueが閉じるため、先に[完了を判断する](#taskとfeatureの完了を判断する)。
 
 ペアプログラミングでは二人の人間がドライバーとナビゲーターを務め、プロンプトや重要な設計判断を相談し、AIを共同の開発ツールとして使う。XPとしてペアを推奨しつつ、個人で作業する場合はペアの参加を待たずに進めてよい。
 
@@ -38,6 +38,6 @@ description: GitHubでエクストリームプログラミング（XP）を実�
 
 ## TaskとFeatureの完了を判断する
 
-Issueの完了まで担当するときは、最後のPRのマージ後CIが成功し、Taskの完了条件を満たしたことを確認してTask Issueを閉じる。
+Issueの完了まで担当するときは、必要な変更がメインラインに残り、最後のPRのマージ後CI、またはその失敗を直した復旧コミットのCIが成功したことを確かめる。そのうえでTaskの完了条件を満たせばTask Issueを閉じる。
 
-Feature全体の受け入れ条件は、利用者または依頼者が確認できる形で検証する。リリースが条件に含まれる場合はその結果も確認する。条件ごとに実際の結果と未確認の範囲を伝え、不足があれば次のTaskを決める。Sub-issueの進捗が100%になっても、必要な変更の統合、マージ後CIの成功、受け入れ条件の充足を確認するまでFeature Issueを閉じない。
+Feature全体の受け入れ条件は、利用者または依頼者が確認できる形で検証する。リリースが条件に含まれる場合はその結果も確認する。条件ごとに実際の結果と未確認の範囲を伝え、不足があれば次のTaskを決める。Sub-issueの進捗が100%になっても、必要な変更の統合とCI成功、受け入れ条件の充足を確認するまでFeature Issueを閉じない。
