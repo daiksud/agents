@@ -34,6 +34,7 @@ The skills below are installable through APM. Each is independently usable witho
 | Task | Skill |
 | --- | --- |
 | Maintain user and contributor documentation and trace requirements to code and tests | [documentation](skills/documentation/SKILL.md) |
+| Assess development practices, architecture, team dependencies, or the impact of AI on delivery, quality, and cost | [engineering-assessment](skills/engineering-assessment/SKILL.md) |
 | Use Extreme Programming practices individually or with a team | [extreme-programming](skills/extreme-programming/SKILL.md) |
 | Manage feature requirements, tasks, and incremental integration on GitHub using XP | [github-xp](skills/github-xp/SKILL.md) |
 | Design tests for observable behavior, assess fault detection, reproduce regressions, and diagnose flaky tests | [testing](skills/testing/SKILL.md) |
@@ -44,6 +45,8 @@ The skills below are installable through APM. Each is independently usable witho
 | Configure Conventional Commits, Semantic Versioning, and automatic version calculation | [versioning](skills/versioning/SKILL.md) |
 | Set up commitlint and optionally require its check | [decision-recording](skills/decision-recording/SKILL.md) or [versioning](skills/versioning/SKILL.md) |
 | Assess or configure GitHub repository settings, agent permissions, approvals, and supporting `.github` files | [github-repo](skills/github-repo/SKILL.md) |
+
+Use [engineering-assessment](skills/engineering-assessment/SKILL.md) to explain where work stalls and which improvement is worth trying. Its [AI impact example](skills/engineering-assessment/references/ai-impact.md) compares elapsed time, human effort, defects, and cost across similar changes. An assessment alone leaves the repository, Issues, and settings unchanged.
 
 XP starts behavior changes with a failing test, prioritizes recovery when shared builds or tests fail, and recommends human pair programming (two people agreeing on prompts and reviewing results together, with AI as a shared tool) while allowing solo developers to proceed independently.
 
@@ -61,7 +64,6 @@ APM discovers installable skills under `skills/`. The following bundles remain u
 
 | Task | Archived skill |
 | --- | --- |
-| Assess development practices, architecture, and organization | [engineering-assessment](archived-skills/engineering-assessment/SKILL.md) |
 | Clarify domain rules, examples, and acceptance conditions | [behavior-specification](archived-skills/behavior-specification/SKILL.md) |
 | Estimate work in relative story points | [estimate-story-points](archived-skills/estimate-story-points/SKILL.md) |
 | Record plans, Issues, and work-item decisions | [issue-management](archived-skills/issue-management/SKILL.md) |

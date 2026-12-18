@@ -109,23 +109,23 @@ sources:
 
 ## Purpose and runtime documents
 
-These are maintainer notes for [engineering-assessment](../../archived-skills/engineering-assessment/SKILL.md). Runtime entry points and task references retain the instructions needed for execution; this document preserves attribution and background for maintenance. Any source-check dates below are retained history, not new verification performed during this separation.
+These notes map [engineering-assessment](../../skills/engineering-assessment/SKILL.md) and its bundled references to their sources. The dates below record when individual sources were checked.
 
 ### Source mapping
 
 Source IDs are preserved from the original files, including aliases for the same URL.
 
-| Runtime document or original catalog | Source mapping |
+| Runtime document | Source mapping |
 | --- | --- |
-| Former bundled source catalog (`references/sources.md`) | [Primary materials and application decisions](#primary-materials-and-application-decisions) retains its source IDs and adoption notes |
-| [references/architecture-and-organization.md](../../archived-skills/engineering-assessment/references/architecture-and-organization.md) | [^ddd-reference], [^team-topologies-key-concepts], [^continuous-delivery-architecture], [^dora-loosely-coupled-teams] |
-| [references/dora.md](../../archived-skills/engineering-assessment/references/dora.md) | [^dora-core-v2-1-0], [^dora-research], [^dora-capabilities], [^dora-metrics], [^dora-metrics-history], [^dora-small-batches] |
-| [references/xp-auxiliary.md](../../archived-skills/engineering-assessment/references/xp-auxiliary.md) | [^xp-second-edition], [^ron-jeffries-xp], [^xp-second-edition-principles], [^xp-second-edition-primary-practices], [^xp-second-edition-corollary-practices] |
-| [references/xp.md](../../archived-skills/engineering-assessment/references/xp.md) | [^xp-second-edition] |
+| [Assessment](../../skills/engineering-assessment/references/assessment.md) and [development practices](../../skills/engineering-assessment/references/principles.md) | [Primary materials and application decisions](#primary-materials-and-application-decisions) |
+| [AI impact](../../skills/engineering-assessment/references/ai-impact.md) | Digital Agency, Japan, *AI駆動開発実践ガイドブック*, DS-930 v1.0, sections 1.6.4 and 1.7.5 (pp. 32–33 and 43–44). The worked example uses fictional data. |
+| [references/architecture-and-organization.md](../../skills/engineering-assessment/references/architecture-and-organization.md) | [^ddd-reference], [^team-topologies-key-concepts], [^continuous-delivery-architecture], [^dora-loosely-coupled-teams] |
+| [references/dora.md](../../skills/engineering-assessment/references/dora.md) | [^dora-core-v2-1-0], [^dora-research], [^dora-capabilities], [^dora-metrics], [^dora-metrics-history], [^dora-small-batches] |
+| [references/xp.md](../../skills/engineering-assessment/references/xp.md) | [^xp-second-edition], [^ron-jeffries-xp], [^xp-second-edition-principles], [^xp-second-edition-primary-practices], [^xp-second-edition-corollary-practices] |
 
 ## Primary materials and application decisions
 
-Existing materials were checked on 2026-09-11, XP five-Values materials on 2026-09-26, and materials added for second-edition XP taxonomy, Architecture / Organization lenses, and DORA model organization on 2026-09-27. Rather than reproducing translations of the following, they were summarized and restructured in [principle relationships](../../archived-skills/engineering-assessment/references/principles.md), [assessment procedures](../../archived-skills/engineering-assessment/references/assessment.md), and conditional focused references. Do not label verification dates as publication dates for undated materials. In later assessments, record versions and verification dates actually referenced.
+Existing materials were checked on 2026-09-11, XP five-Values materials on 2026-09-26, and materials added for second-edition XP taxonomy, Architecture / Organization lenses, and DORA model organization on 2026-09-27. Do not label verification dates as publication dates for undated materials. In later assessments, record versions and verification dates actually referenced.
 
 ### DevOps, Lean, and improvement
 
@@ -160,7 +160,7 @@ DORA text and figures are Google LLC's CC BY 4.0, except where individual pages 
 | --- | --- |
 | What is Extreme Programming? — Ron Jeffries[^ron-jeffries-xp] (checked 2026-09-26) | Apply Communication, Simplicity, Feedback, Courage, and Respect to current requirements, small feedback, and continuous design improvement. Do not make fixed meeting/role/period formats or original effectiveness figures shared requirements |
 | Extreme Programming Explained: Embrace Change, 2nd Edition — Kent Beck / Cynthia Andres[^informit-xp-second-edition] (2004, checked 2026-09-27) | Distinguish Values / Principles / Practices; reflect names and classifications of the TOC's 14 Principles, 13 Primary Practices, and 11 Corollary Practices in runtime taxonomy. The same publisher introduction says “Eleven principles”; adopt the TOC count and retain the discrepancy. Do not make Practice counts maturity measures or mandatory checklists |
-| XP 2nd ed. Principles / Primary / Corollary chapters — O'Reilly licensed preview[^oreilly-xp-principles][^oreilly-xp-primary-practices][^oreilly-xp-corollary-practices] (checked 2026-09-27) | Beyond named taxonomy, check Principles bridging Values and behavior, selecting Primary Practices from the greatest local improvement opportunities, and Corollary Practices' potential difficulty/danger without Primary foundations. `xp.md` retains taxonomy and routing; diagnostic meanings in `xp-auxiliary.md` are short application paraphrases for this skill, not reproduced originals |
+| XP 2nd ed. Principles / Primary / Corollary chapters — O'Reilly licensed preview[^oreilly-xp-principles][^oreilly-xp-primary-practices][^oreilly-xp-corollary-practices] (checked 2026-09-27) | Beyond named taxonomy, check Principles bridging Values and behavior, selecting Primary Practices from the greatest local improvement opportunities, and Corollary Practices' potential difficulty/danger without Primary foundations. `xp.md` groups diagnostic questions by the second edition’s taxonomy. |
 
 Treating five values as diagnostic questions and avoiding judging XP success by Practice counts or particular organizational forms are this skill's application decisions.
 
@@ -179,15 +179,11 @@ Treating five values as diagnostic questions and avoiding judging XP success by 
 | Finding software boundaries — Team Topologies / DDD mini-book[^teamtopologies-s-finding-software-boundaries-for-fast-flow-team-topologies-and-domain-driven-design-mini-book-mb81-v1-pdf] (2023-05-19) | Overlay team and context maps; includes one team owning multiple boundaries |
 | Loosely coupled teams — DORA[^dora-capabilities-loosely-coupled-teams] (checked 2026-09-27) | Assess independent change/test/deploy and low cross-team coordination as capabilities, rather than architecture styles or service counts. Do not default to Microservices; distinguish monoliths that can meet outcomes |
 
-This skill's proportionality to solo development; organization into observed, gap, unverified, and not-applicable states; and selection of answers, Issue records, documents, or implementation handoffs according to the requested terminal deliverable are design decisions applying these materials to the working environment. Assessment topics alone do not require Issue saving. Issues may be saved through the applicable path when Issue recording is the terminal deliverable, or when existing workflows require supporting records for implementation plans, shared-standard candidates, or weakly related follow-up requests. Do not reinterpret supporting Issues as the current terminal deliverable. Do not present these decisions as official maturity scales or organizational standards.
-
-## Assessment adoption background
-
-Operational observation and procedure-sharing perspectives were made concrete with reference to DevOps Core Principles. Consolidate referenced versions and adoption decisions, including CALMS, in [source materials](#primary-materials-and-application-decisions). Use the [DORA lens](../../archived-skills/engineering-assessment/references/dora.md) for Core / Catalog / metrics version differences.
+The skill adapts the evidence to the service, team size, and question. Its distinctions among observed practices, evidence-backed gaps, unknowns, and inapplicable areas help readers judge what the records support. The [requested scope](../../skills/engineering-assessment/references/assessment.md#依頼された範囲と結果) determines whether the result is an answer, a saved record, or an authorized change.
 
 ## XP taxonomy source discrepancy
 
-InformIT's Table of Contents lists the 14 named Principles used in the [runtime taxonomy](../../archived-skills/engineering-assessment/references/xp.md#principles). The introduction on the same publisher page inconsistently says “Eleven principles”; this repository bases taxonomy on the listed TOC and retains the discrepancy in provenance.[^xp-second-edition]
+InformIT's Table of Contents lists the 14 named Principles used in the [runtime taxonomy](../../skills/engineering-assessment/references/xp.md#原則). The introduction on the same publisher page inconsistently says “Eleven principles”; this repository bases taxonomy on the listed TOC and retains the discrepancy in provenance.[^xp-second-edition]
 
 ## DORA metric history
 
@@ -195,7 +191,7 @@ Deployment rework rate was added in 2024, and DORA software delivery performance
 
 ## Retained source annotations
 
-These annotations preserve the original per-file attribution and checking details.
+These annotations preserve source attribution and checking dates.
 
 ### references/architecture-and-organization.md
 
@@ -213,17 +209,13 @@ These annotations preserve the original per-file attribution and checking detail
 - `dora-metrics-history`: [A history of DORA's software delivery metrics](https://dora.dev/insights/dora-metrics-history/). Addition of Deployment rework rate in 2024 and evolution from Four Keys to five metrics. Checked 2026-09-27.
 - `dora-small-batches`: [Working in small batches — DORA](https://dora.dev/capabilities/working-in-small-batches/). Core / AI labels, feedback loops, and relationship to Lean product management. Checked 2026-09-27.
 
-### references/xp-auxiliary.md
+### references/xp.md
 
-- `xp-second-edition`: [Extreme Programming Explained: Embrace Change, 2nd Edition — Kent Beck / Cynthia Andres](https://www.informit.com/store/extreme-programming-explained-embrace-change-9780134051987). Second-edition XP taxonomy. Checked 2026-09-27.
+- `xp-second-edition`: [Extreme Programming Explained: Embrace Change, 2nd Edition — Kent Beck / Cynthia Andres](https://www.informit.com/store/extreme-programming-explained-embrace-change-9780134051987). The 2004 edition's Table of Contents lists five Values, 14 named Principles, 13 Primary Practices, and 11 Corollary Practices. The same publisher page's introduction says “Eleven principles,” so use the TOC list for Principle counts and state the discrepancy. Checked 2026-09-27.
 - `ron-jeffries-xp`: [What is Extreme Programming? — Ron Jeffries](https://ronjeffries.com/xprog/what-is-extreme-programming/). Five Values and applying small feedback. Checked 2026-09-27.
 - `xp-second-edition-principles`: [Chapter 5. Principles — Extreme Programming Explained, 2nd Edition](https://www.oreilly.com/library/view/extreme-programming-explained/0321278658/ch05.xhtml). Role of Principles. Checked 2026-09-27.
 - `xp-second-edition-primary-practices`: [Chapter 7. Primary Practices — Extreme Programming Explained, 2nd Edition](https://www.oreilly.com/library/view/extreme-programming-explained/0321278658/ch07.xhtml). Role of Primary Practices. Checked 2026-09-27.
 - `xp-second-edition-corollary-practices`: [Chapter 9. Corollary Practices — Extreme Programming Explained, 2nd Edition](https://www.oreilly.com/library/view/extreme-programming-explained/0321278658/ch09.xhtml). Corollary Practices application cautions. Checked 2026-09-27.
-
-### references/xp.md
-
-- `xp-second-edition`: [Extreme Programming Explained: Embrace Change, 2nd Edition — Kent Beck / Cynthia Andres](https://www.informit.com/store/extreme-programming-explained-embrace-change-9780134051987). The 2004 edition's Table of Contents lists five Values, 14 named Principles, 13 Primary Practices, and 11 Corollary Practices. The same publisher page's introduction says “Eleven principles,” so use the TOC list for Principle counts and state the discrepancy. Checked 2026-09-27.
 
 [^ddd-reference]: [DDD Reference — Eric Evans](https://www.domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf). DDD pattern reference including Bounded Context and Context Map. Fixed 2015-03 edition rechecked 2026-09-27.
 [^team-topologies-key-concepts]: [Key Concepts — Team Topologies](https://teamtopologies.com/key-concepts). Fast flow, four team types, three interaction modes, cognitive load, and Conway's Law. Checked 2026-09-27.
