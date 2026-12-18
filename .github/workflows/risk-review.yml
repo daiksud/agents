@@ -17,11 +17,10 @@ jobs:
       github.event.workflow_run.head_repository.id == github.event.repository.id
     runs-on: ubuntu-slim
     timeout-minutes: 3
-    permissions: {contents: read, pull-requests: read, checks: write}
+    permissions: {contents: read, pull-requests: read, statuses: write}
     outputs:
       number: ${{ steps.decision.outputs.number }}
       base: ${{ steps.decision.outputs.base }}
-      check: ${{ steps.decision.outputs.check }}
     steps:
       - name: Read the policy from the default branch
         uses: actions/checkout@v7.0.1
@@ -36,13 +35,13 @@ jobs:
   owner:
     name: "Owner decision for PR #${{ needs.classify.outputs.number }} at ${{ github.event.workflow_run.head_sha }}"
     needs: classify
-    if: needs.classify.outputs.check != ''
+    if: needs.classify.outputs.number != ''
     environment:
       name: human-decision
       deployment: false
     runs-on: ubuntu-slim
     timeout-minutes: 3
-    permissions: {contents: read, pull-requests: read, actions: read, checks: write}
+    permissions: {contents: read, pull-requests: read, actions: read, statuses: write}
     steps:
       - name: Read the same trusted policy
         uses: actions/checkout@v7.0.1
@@ -53,7 +52,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ needs.classify.outputs.number }}
-          CHECK_ID: ${{ needs.classify.outputs.check }}
           REVIEW_BASE: ${{ needs.classify.outputs.base }}
           REVIEW_HEAD: ${{ github.event.workflow_run.head_sha }}
         run: python3 -I .github/decision.py confirm

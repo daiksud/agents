@@ -63,30 +63,33 @@ class DecisionTests(unittest.TestCase):
                         patch("decision.api", side_effect=[self.pr, self.pr, {"id": 321}]) as api:
                     classify()
                 check = api.call_args.kwargs
-                self.assertEqual(check["head_sha"], run["head_sha"])
+                self.assertEqual(api.call_args.args, ("statuses/" + run["head_sha"], "POST"))
+                self.assertEqual(check["context"], "risk-review")
+                self.assertEqual(check["target_url"], "https://github.com/owner/repo/actions/runs/123")
                 if protected:
-                    self.assertEqual(check["status"], "in_progress")
+                    self.assertEqual(check["state"], "pending")
                     self.assertNotIn("conclusion", check)
-                    self.assertIn("check=321", output.read_text())
+                    self.assertIn("number=13", output.read_text())
                 else:
-                    self.assertEqual(check["conclusion"], "success")
+                    self.assertEqual(check["state"], "success")
                     self.assertEqual(output.read_text(), "")
 
     def test_only_the_reviewed_revision_can_finish_the_check(self):
         approvals = [{"state": "approved", "user": {"login": "owner"},
                       "environments": [{"name": "human-decision"}]}]
         env = {"GITHUB_RUN_ID": "123", "GITHUB_REPOSITORY_OWNER": "owner", "PR_NUMBER": "13",
-               "REVIEW_HEAD": "b" * 40, "REVIEW_BASE": "a" * 40, "CHECK_ID": "321"}
+               "REVIEW_HEAD": "b" * 40, "REVIEW_BASE": "a" * 40,
+               "GITHUB_SERVER_URL": "https://github.com", "GITHUB_REPOSITORY": "owner/repo"}
         with patch.dict(os.environ, env):
             with patch("decision.api", side_effect=[approvals, self.pr, {}]) as api:
                 confirm()
-                self.assertEqual(api.call_args.args, ("check-runs/321", "PATCH"))
-                self.assertEqual(api.call_args.kwargs["conclusion"], "success")
+                self.assertEqual(api.call_args.args, ("statuses/" + "b" * 40, "POST"))
+                self.assertEqual(api.call_args.kwargs["state"], "success")
             for evidence in ([[]], [approvals, {**self.pr, "state": "closed"}]):
                 with patch("decision.api", side_effect=evidence) as api:
                     with self.assertRaises(RuntimeError):
                         confirm()
-                    self.assertFalse(any("PATCH" in call.args for call in api.call_args_list))
+                    self.assertFalse(any("POST" in call.args for call in api.call_args_list))
 
     def test_decision_is_bound_to_the_open_pr_and_both_revisions(self):
         self.assertTrue(same_revision(self.pr, self.pr))

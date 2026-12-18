@@ -19,7 +19,7 @@ Summary creation/edits and completed `ci-pr` runs trigger evaluation. CI success
 
 ## Owner decisions
 
-The [decision workflow](../../.github/workflows/risk-review.yml) reports a separate `risk-review` check on the pull request's head commit. It runs after a successful `ci-pr` run for a same-repository PR targeting `main`. It uses the policy from the default branch and reads PR metadata through the API. It never checks out or executes the proposed changes.
+The [decision workflow](../../.github/workflows/risk-review.yml) reports a separate `risk-review` commit status on the pull request's head. It runs after a successful `ci-pr` run for a same-repository PR targeting `main`. It uses the policy from the default branch and reads PR metadata through the API. It never checks out or executes the proposed changes.
 
 The [policy](../../.github/decision.py) requires the repository owner's decision for changes to:
 
@@ -35,7 +35,9 @@ Human-Decision: required
 
 For an ordinary change the check succeeds automatically. For a flagged change, open the check's **Details** and use **Review deployments** for the `human-decision` environment. Inspect the PR number and head SHA in the job name. Only the repository owner may authorize the job. The owner can decide on their own PR. Agents must never submit this approval. No deployment or release takes place.
 
-The check stays incomplete unless the workflow can confirm the owner's approval for that run and the same open PR, base and head. A rejection, a missing approval or a failed lookup cannot produce success. If the revision changes or an attempt is interrupted, use the successful CI run for the current revision to start a fresh assessment. GitHub checks are commit-scoped. Reusing a previously checked commit can reuse its result, so put any new decision on a new commit.
+For a flagged change, the status stays pending until the workflow confirms the owner's approval for that run and the same open PR, base and head. A rejection, missing approval or failed lookup cannot produce success. If a run is interrupted, rerun PR CI for the current revision. Commit statuses survive PR edits and are shared across PRs with the same head, so put any new decision on a new commit.
+
+This control assumes only the trusted owner can publish workflows in this repository. GitHub Actions shares a publisher identity across workflows. Restricting the required status to that app cannot authenticate an individual workflow. Before granting branch write access to another contributor or automation, move the publisher to a dedicated GitHub App whose credentials are inaccessible to PR jobs and require its identity on the ruleset.
 
 ## Ruleset responsibility
 

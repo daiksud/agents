@@ -61,6 +61,12 @@ def pages(path):
     return [item for page in json.loads(result.stdout) for item in page]
 
 
+def publish(head, state, description):
+    url = f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
+    # A new check run on an edited PR can be attached to a superseded Actions suite.
+    api(f"statuses/{head}", "POST", context="risk-review", state=state, description=description, target_url=url)
+
+
 def classify():
     run = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())["workflow_run"]
     head = run["head_sha"]
@@ -81,15 +87,12 @@ def classify():
     if not same_revision(pr, api(path)):
         raise RuntimeError("PR moved during classification")
 
-    url = f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
-    outcome = {"status": "in_progress"} if required else {"status": "completed", "conclusion": "success"}
     title = "Owner approval required" if required else "No protected changes"
-    check = api("check-runs", "POST", name="risk-review", head_sha=head, details_url=url,
-                output={"title": title, "summary": f"PR #{number} at {head}"}, **outcome)
+    publish(head, "pending" if required else "success", f"PR #{number}: {title}")
     print(f"PR #{number} at {head}: {title}")
     if required:
         with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-            print(f"number={number}\nbase={pr['base']['sha']}\ncheck={check['id']}", file=output)
+            print(f"number={number}\nbase={pr['base']['sha']}", file=output)
 
 
 def confirm():
@@ -102,8 +105,7 @@ def confirm():
                 "head": {"sha": head}}
     if not same_revision(expected, api(f"pulls/{number}")):
         raise RuntimeError("PR moved while awaiting the owner")
-    api(f"check-runs/{int(os.environ['CHECK_ID'])}", "PATCH", status="completed", conclusion="success",
-        output={"title": "Owner approved", "summary": f"PR #{number} at {head} in run {run}"})
+    publish(head, "success", f"Owner approved PR #{number}")
 
 
 if __name__ == "__main__":
