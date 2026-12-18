@@ -48,11 +48,21 @@ jobs:
             exit 1
           fi
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
+      - name: Verify pinned workflow dependencies
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA256: 39deb2fe714dbf74b073d8245fc7f3d50cd0eee18d5c0900e9e849ae933ae17e
+        run: |
+          tool="$RUNNER_TEMP/gh-actions-lock"
+          curl -fsSL https://github.com/github/gh-actions-lock/releases/download/v0.4.1/linux-amd64 -o "$tool"
+          printf '%s  %s\n' "$SHA256" "$tool" | sha256sum --check -
+          chmod +x "$tool"
+          "$tool" --verify
       - name: Set up mise
-        uses: jdx/mise-action@c2a87611a18de5b3828c5652fe268e992400cb5c # v4.3.0
+        uses: jdx/mise-action@v4.3.0
         with:
           version: "2026.9.15"
           install: true
@@ -79,11 +89,11 @@ jobs:
     permissions: {contents: read}
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Set up mise
-        uses: jdx/mise-action@c2a87611a18de5b3828c5652fe268e992400cb5c # v4.3.0
+        uses: jdx/mise-action@v4.3.0
         with:
           version: "2026.9.15"
           install: true

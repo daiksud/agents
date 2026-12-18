@@ -15,6 +15,10 @@ For changes to `daiksud/agents`, do not perform the following checks or require 
 
 Ordinary PR review and required CI still apply. Static checks of Markdown, links, `apm.yml`, skill placement, and reference targets are allowed. Distinguish static review from execution and report unperformed checks as such.
 
+## Owner decisions
+
+Follow the [owner decision policy](docs/engineering-policies/review-automation.md#owner-decisions). If the owner requests human confirmation or a decision remains open outside the protected paths, include `Human-Decision: required` on its own line in a PR commit. Keep that marker when rewriting commits. Report the pending run to the owner. Never approve the `human-decision` environment on the owner's behalf or bypass a pending decision.
+
 ## Change records
 
 Follow [decision-recording](skills/decision-recording/SKILL.md), the [local policy](docs/engineering-policies/change-records.md), and the [PR template](.github/pull_request_template.md). Keep repository documents current and record historical decisions in PRs and commits.
