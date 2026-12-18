@@ -15,19 +15,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  draft:
-    permissions: {contents: write, pull-requests: write}
-    runs-on: ubuntu-slim
-    timeout-minutes: 3
-    env: &pr-env
-      GH_TOKEN: ${{ github.token }}
-      PR_NUMBER: ${{ github.event.pull_request.number }}
-    steps:
-      - name: Set draft state
-        run: gh pr ready "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --undo
-
   commit-stage:
-    needs: draft
     runs-on: ubuntu-slim
     timeout-minutes: 10
     permissions: {contents: read}
@@ -72,18 +60,8 @@ jobs:
       - name: Lint Markdown
         run: mise exec -- rumdl check .
 
-  ready:
-    needs: commit-stage
-    permissions: {contents: write, pull-requests: write}
-    runs-on: ubuntu-slim
-    timeout-minutes: 3
-    env: *pr-env
-    steps:
-      - name: Set ready state
-        run: gh pr ready "$PR_NUMBER" --repo "$GITHUB_REPOSITORY"
-
   acceptance-stage:
-    needs: ready
+    needs: commit-stage
     runs-on: ubuntu-slim
     timeout-minutes: 10
     permissions: {contents: read}
