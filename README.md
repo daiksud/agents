@@ -96,7 +96,9 @@ Each repository manages its own rulesets and required checks. Installing a skill
 
 [github-repo](skills/github-repo/SKILL.md) compares effective settings and repository files with personal MUST, SHOULD, and MAY criteria. Diagnosis is read-only. Apply only authorized changes and verify the resulting settings. File changes follow the target repository’s delivery rules.
 
-This repository requires `pass` and `risk-review` on PRs to `main`. [PR validation](.github/workflows/ci-pr.yml) follows `draft → commit-stage → ready → acceptance-stage → pass`. It checks the PR body, verifies the workflow lockfile, runs workflow tests and Markdown lint, marks the PR ready, and checks local links including frontmatter. Creation, new commits, reopening, and PR edits trigger validation. Each stage requires its predecessor to succeed. Failed, cancelled, or unexpectedly skipped validation prevents `pass` from succeeding. Fork and Dependabot PRs follow the same state transitions. A denied transition fails the run. [Main-push validation](.github/workflows/ci.yml) runs the workflow tests and Markdown lint.
+This repository requires `pass` and `risk-review` on PRs to `main`. [PR validation](.github/workflows/ci-pr.yml) runs when a PR is opened, updated with new commits, reopened, or edited. CI leaves draft and ready PRs in their current state. Authors mark a draft ready when they want review.
+
+The `commit-stage` job checks the PR body, verifies the workflow lockfile, runs workflow tests and lints Markdown. Once it succeeds, `acceptance-stage` checks local links including frontmatter. Failed, cancelled, or skipped validation prevents `pass` from succeeding. [Main-push validation](.github/workflows/ci.yml) runs the workflow tests and Markdown lint.
 
 The [Owner decisions ruleset](https://github.com/daiksud/agents/rules/29863961) requires the `risk-review` status from GitHub Actions. The [decision policy](docs/engineering-policies/review-automation.md#owner-decisions) covers repository automation, policies, ownership, the package manifest and CI inputs. To request the same protection for another PR, include `Human-Decision: required` on its own line in a commit message. The status links to the run where the owner can approve the `human-decision` environment. Ordinary changes clear this check automatically.
 
@@ -110,9 +112,7 @@ The PR workflow reports `pass` independently of reviews and CodeQL. The [default
 
 Summary creation/edits and completed `ci-pr` runs trigger evaluation, regardless of the CI run's conclusion. If the reaction has not arrived, it retries every 30 seconds, at most six times. Once both signals are present, it reads HEAD once and submits that verified SHA as `commit_id`; it does not reread Summary or reaction before submission. Per-PR concurrency serializes runs. Same-HEAD rereviews do not restore a dismissed automatic approval; another HEAD or PR has its own history. The history check and POST are not an atomic reservation against other writers. [Review automation responsibilities](docs/engineering-policies/review-automation.md) records the policy and its limits.
 
-The approval workflow has no `workflow_call` entry point. CI owns its Draft/Ready operations directly in `ci-pr.yml`. Each PR has workflow-level concurrency with `cancel-in-progress: true`, without HEAD/base checks, coordination with approval, or recovery to Draft after a failure. Cancellation is not an atomic latest-HEAD guarantee. Failed acceptance leaves the PR Ready but the required `pass` check unsuccessful. CI contains no review-wait loop and does not merge PRs. GitHub suppresses most workflow events caused by `GITHUB_TOKEN`, so CI changes Draft/Ready directly rather than relying on a later Ready event.[^github-token-events]
-
-[^github-token-events]: GitHub documents the workflow event suppression rules for repository `GITHUB_TOKEN` operations.
+PR validation runs independently of review and approval. A new run cancels earlier validation for the same PR. Cancellation alone cannot guarantee that a result applies to the latest HEAD. CI neither waits for reviews nor merges PRs.
 
 ## Decision records and current guidance
 
